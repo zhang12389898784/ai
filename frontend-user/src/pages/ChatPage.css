@@ -1,0 +1,5 @@
+/* globals.css */
+@import "tailwindcss";
+
+/* ✅ 正确：写在 CSS 文件里，告诉 Tailwind 去扫描 streamdown 的 JS 文件 */
+@source "../node_modules/streamdown/dist/*.js"; 
