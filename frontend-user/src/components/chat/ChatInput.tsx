@@ -1,17 +1,14 @@
-import React, { useState, useMemo, useRef } from 'react';
-import { Input, Button, Space, Select } from 'antd';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { Input, Button, Space, Select, message } from 'antd';
 import type { TextAreaRef } from 'antd/es/input/TextArea';
 import {
   SendOutlined,
-  ThunderboltOutlined,
-  FileTextOutlined,
-  EditOutlined,
-  MessageOutlined,
-  SettingOutlined,
-  AppstoreOutlined,
   PaperClipOutlined,
   SearchOutlined,
+  FileTextOutlined,
 } from '@ant-design/icons';
+import { aiConfigService } from '../../services/aiConfig';
+import type { WritingTemplate } from '../../services/aiConfig';
 
 const { TextArea } = Input;
 
@@ -19,48 +16,47 @@ interface ChatInputProps {
   value: string;
   onChange: (value: string) => void;
   onSend: () => void;
-  onQuickAction: (action: string) => void;
+  onSelectTemplate: (template: { title: string; content: string } | null) => void;
   loading?: boolean;
-  selectedAction?: string | null;
+  selectedTemplate?: { title: string; content: string } | null;
   isMobile?: boolean;
 }
 
-interface QuickAction {
-  key: string;
-  icon: React.ReactNode;
-  category: string;
-  description: string;
-}
-
-const QUICK_ACTIONS: QuickAction[] = [
-  { key: '创意写作', icon: <ThunderboltOutlined />, category: '创意', description: '激发创意，生成独特内容' },
-  { key: '文章写作', icon: <FileTextOutlined />, category: '正式', description: '撰写各类文章' },
-  { key: '故事创作', icon: <EditOutlined />, category: '创意', description: '创作小说和故事' },
-  { key: '诗歌创作', icon: <MessageOutlined />, category: '创意', description: '生成优美诗歌' },
-  { key: '文案写作', icon: <SettingOutlined />, category: '商业', description: '撰写营销文案' },
-  { key: '邮件写作', icon: <FileTextOutlined />, category: '正式', description: '撰写专业邮件' },
-  { key: '演讲稿写作', icon: <AppstoreOutlined />, category: '正式', description: '撰写演讲稿' },
-];
-
 const CATEGORIES = [
   { value: 'all', label: '全部' },
-  { value: '创意', label: '创意' },
-  { value: '正式', label: '正式' },
-  { value: '商业', label: '商业' },
+  { value: 'article', label: '文章' },
+  { value: 'essay', label: '随笔' },
+  { value: 'email', label: '邮件' },
+  { value: 'report', label: '报告' },
+  { value: 'marketing', label: '营销' },
+  { value: 'story', label: '故事' },
 ];
 
 export const ChatInput: React.FC<ChatInputProps> = ({
   value,
   onChange,
   onSend,
-  onQuickAction,
+  onSelectTemplate,
   loading = false,
-  selectedAction = null,
+  selectedTemplate = null,
   isMobile = false,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [templates, setTemplates] = useState<WritingTemplate[]>([]);
   const textAreaRef = useRef<TextAreaRef>(null);
+
+  useEffect(() => {
+    const fetchTemplates = async () => {
+      try {
+        const data = await aiConfigService.getWritingTemplates(0, 100);
+        setTemplates(data);
+      } catch (error) {
+        console.error('获取模板失败:', error);
+      }
+    };
+    fetchTemplates();
+  }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -69,20 +65,33 @@ export const ChatInput: React.FC<ChatInputProps> = ({
     }
   };
 
-  // 过滤动作
-  const filteredActions = useMemo(() => {
-    return QUICK_ACTIONS.filter(action => {
-      const matchesSearch = action.key.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           action.description.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesCategory = selectedCategory === 'all' || action.category === selectedCategory;
+  const handleTemplateClick = (template: WritingTemplate) => {
+    if (selectedTemplate?.title === template.title) {
+      onSelectTemplate(null);
+      message.success(`已取消选择模板：${template.title}`);
+    } else {
+      onSelectTemplate({ title: template.title, content: template.content });
+      message.success(`已选择模板：${template.title}`);
+    }
+    setTimeout(() => {
+      textAreaRef.current?.focus();
+    }, 100);
+  };
+
+  // 过滤模板
+  const filteredTemplates = useMemo(() => {
+    return templates.filter(template => {
+      const matchesSearch = template.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                           template.description.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesCategory = selectedCategory === 'all' || template.template_type === selectedCategory;
       return matchesSearch && matchesCategory;
     });
-  }, [searchTerm, selectedCategory]);
+  }, [searchTerm, selectedCategory, templates]);
 
   const hasDraft = value.trim().length > 0;
-  const placeholder = selectedAction
-    ? `正在使用「${selectedAction}」模式，补充你的要求、风格或结构偏好`
-    : "发消息或输入'/'选择技能\n\n支持Markdown语法：**粗体**、*斜体*、[链接](url)等";
+  const placeholder = selectedTemplate
+    ? `正在使用「${selectedTemplate.title}」模式，输入你的需求或内容，将与模板结合发送`
+    : "发消息或输入'/'选择技能";
 
   return (
     <div
@@ -123,7 +132,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({
           <div>
             <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)' }}>创作助手</div>
             <div style={{ color: 'var(--text-secondary)', fontSize: 13, marginTop: 4 }}>
-              {selectedAction ? `当前模式：${selectedAction}` : '选择模板后发送，能更快得到接近目标的结果'}
+              {selectedTemplate ? `当前模式：${selectedTemplate.title}` : '选择模板后发送，能更快得到接近目标的结果'}
             </div>
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', width: isMobile ? '100%' : 'auto' }}>
@@ -153,14 +162,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
         </div>
 
         <Space wrap size={[10, 10]} style={{ width: '100%', marginBottom: 16 }}>
-          {filteredActions.map((action) => {
-            const active = selectedAction === action.key;
+          {filteredTemplates.map((template) => {
+            const active = selectedTemplate?.title === template.title;
             return (
               <Button
-                key={action.key}
+                key={template.id}
                 type={active ? 'primary' : 'text'}
-                icon={action.icon}
-                onClick={() => onQuickAction(action.key)}
+                icon={<FileTextOutlined />}
+                onClick={() => handleTemplateClick(template)}
                 style={{
                   borderRadius: 999,
                   height: 38,
@@ -172,13 +181,13 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                   color: active ? '#fff' : 'var(--text-primary)',
                   boxShadow: active ? '0 10px 24px rgba(79, 70, 229, 0.22)' : 'none',
                 }}
-                title={action.description}
+                title={template.description}
               >
-                {action.key}
+                {template.title}
               </Button>
             );
           })}
-          {filteredActions.length === 0 && (
+          {filteredTemplates.length === 0 && (
             <div style={{ color: 'var(--text-tertiary)', padding: '10px 0' }}>
               未找到匹配的模板
             </div>
@@ -243,11 +252,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({
                 boxShadow: '0 4px 12px rgba(22, 93, 255, 0.4)',
                 flexShrink: 0,
               }}
-              disabled={!hasDraft && !selectedAction}
+              disabled={!hasDraft && !selectedTemplate}
             />
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, color: 'var(--text-tertiary)', fontSize: 12 }}>
-            <span>{selectedAction ? `已选择 ${selectedAction}` : '未选择模板，默认使用通用对话模式'}</span>
+            <span>{selectedTemplate ? `已选择 ${selectedTemplate.title}` : '未选择模板，默认使用通用对话模式'}</span>
             <span>{value.length} 字符</span>
           </div>
         </div>

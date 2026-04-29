@@ -21,6 +21,7 @@ class WritingTemplateService:
             "is_shared": False,
             "shared_with": [],
             "is_public": False,
+            "is_system": getattr(template_data, 'is_system', False),
             "created_at": datetime.utcnow(),
             "updated_at": datetime.utcnow()
         }
@@ -48,7 +49,7 @@ class WritingTemplateService:
         return None
     
     def get_user_templates(self, user_id: str, skip: int = 0, limit: int = 20, template_type: Optional[WritingTemplateType] = None) -> List[dict]:
-        query = {"user_id": user_id}
+        query = {"$or": [{"user_id": user_id}, {"is_system": True}]}
         if template_type:
             query["template_type"] = template_type.value
         
@@ -77,7 +78,7 @@ class WritingTemplateService:
         return templates
     
     def get_public_templates(self, skip: int = 0, limit: int = 20, template_type: Optional[WritingTemplateType] = None) -> List[dict]:
-        query = {}
+        query = {"is_public": True}
         if template_type:
             query["template_type"] = template_type.value
         
@@ -90,8 +91,14 @@ class WritingTemplateService:
     
     def update_template(self, template_id: str, user_id: str, template_data: WritingTemplateUpdate) -> Optional[dict]:
         try:
+            existing = self.collection.find_one({"_id": ObjectId(template_id), "user_id": user_id})
+            if not existing:
+                return None
+            if existing.get("is_system", False):
+                return None
+
             update_dict = {"updated_at": datetime.utcnow()}
-            
+
             if template_data.title is not None:
                 update_dict["title"] = template_data.title
             if template_data.description is not None:
@@ -108,20 +115,26 @@ class WritingTemplateService:
                 update_dict["shared_with"] = template_data.shared_with
             if template_data.is_public is not None:
                 update_dict["is_public"] = template_data.is_public
-            
+
             result = self.collection.update_one(
                 {"_id": ObjectId(template_id), "user_id": user_id},
                 {"$set": update_dict}
             )
-            
+
             if result.modified_count > 0:
                 return self.get_template(template_id, user_id)
         except:
             pass
         return None
-    
+
     def delete_template(self, template_id: str, user_id: str) -> bool:
         try:
+            existing = self.collection.find_one({"_id": ObjectId(template_id), "user_id": user_id})
+            if not existing:
+                return False
+            if existing.get("is_system", False):
+                return False
+
             result = self.collection.delete_one({
                 "_id": ObjectId(template_id),
                 "user_id": user_id

@@ -128,5 +128,16 @@ class UserService:
         except:
             return False
 
+    def reset_password_by_identity(self, username: str, email: str, new_password: str) -> bool:
+        user = self.collection.find_one({"username": username, "email": email})
+        if not user:
+            return False
+
+        result = self.collection.update_one(
+            {"_id": user["_id"]},
+            {"$set": {"password_hash": get_password_hash(new_password)}}
+        )
+        return result.modified_count > 0
+
 
 user_service = UserService()

@@ -10,6 +10,11 @@ export interface ChatMessage {
   timestamp: Date;
 }
 
+export interface SelectedTemplate {
+  title: string;
+  content: string;
+}
+
 interface UseChatOptions {
   conversationId: string | null;
   onConversationCreated?: (id: string) => void;
@@ -20,7 +25,7 @@ export function useChat({ conversationId, onConversationCreated }: UseChatOption
   const [inputValue, setInputValue] = useState('');
   const [loading, setLoading] = useState(false);
   const [streamContent, setStreamContent] = useState('');
-  const [selectedAction, setSelectedAction] = useState<string | null>(null);
+  const [selectedTemplate, setSelectedTemplate] = useState<SelectedTemplate | null>(null);
 
   const aiMessageRef = useRef<string | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -54,19 +59,6 @@ export function useChat({ conversationId, onConversationCreated }: UseChatOption
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
-  const getActionPrompt = useCallback((action: string): string => {
-    const prompts: Record<string, string> = {
-      '创意写作': '请帮我写一篇创意短文',
-      '文章写作': '请帮我写一篇关于环境保护的文章',
-      '故事创作': '请帮我创作一个科幻故事',
-      '诗歌创作': '请帮我写一首关于春天的诗歌',
-      '文案写作': '请帮我写一段产品推广文案',
-      '邮件写作': '请帮我写一封商务邮件',
-      '演讲稿写作': '请帮我写一篇演讲稿',
-    };
-    return prompts[action] || '';
-  }, []);
-
   const loadMessages = useCallback(async (convId: string) => {
     try {
       const msgs = await conversationService.getMessages(convId, 0, 100);
@@ -86,11 +78,8 @@ export function useChat({ conversationId, onConversationCreated }: UseChatOption
     if (!inputValue.trim() || loading) return;
 
     let backendContent = inputValue;
-    if (selectedAction) {
-      const actionPrompt = getActionPrompt(selectedAction);
-      if (actionPrompt) {
-        backendContent = `${actionPrompt}：${inputValue}`;
-      }
+    if (selectedTemplate) {
+      backendContent = `${selectedTemplate.content}\n${inputValue}`;
     }
 
     const newMessage: ChatMessage = {
@@ -162,17 +151,17 @@ export function useChat({ conversationId, onConversationCreated }: UseChatOption
       message.error('AI生成失败，请稍后重试');
       setLoading(false);
     }
-  }, [inputValue, loading, selectedAction, conversationId, getActionPrompt, onConversationCreated]);
+  }, [inputValue, loading, selectedTemplate, conversationId, onConversationCreated]);
 
-  const handleQuickAction = useCallback((action: string) => {
-    setSelectedAction(action);
+  const handleTemplateSelect = useCallback((template: SelectedTemplate | null) => {
+    setSelectedTemplate(template);
   }, []);
 
   const clearMessages = useCallback(() => {
     setMessages([]);
     setStreamContent('');
     setInputValue('');
-    setSelectedAction(null);
+    setSelectedTemplate(null);
   }, []);
 
   return {
@@ -181,11 +170,11 @@ export function useChat({ conversationId, onConversationCreated }: UseChatOption
     inputValue,
     setInputValue,
     loading,
-    selectedAction,
-    setSelectedAction,
+    selectedTemplate,
+    setSelectedTemplate,
     messagesEndRef,
     handleSend,
-    handleQuickAction,
+    handleTemplateSelect,
     loadMessages,
     clearMessages,
   };

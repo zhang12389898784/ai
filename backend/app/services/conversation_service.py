@@ -18,6 +18,7 @@ class ConversationService:
         conversation_dict = {
             "user_id": user_id,
             "title": conversation_data.title,
+            "is_pinned": False,
             "created_at": datetime.utcnow(),
             "updated_at": datetime.utcnow()
         }
@@ -41,13 +42,20 @@ class ConversationService:
             pass
         return None
     
-    def get_user_conversations(self, user_id: str, skip: int = 0, limit: int = 50) -> List[dict]:
-        conversations = list(self.collection.find(
-            {"user_id": user_id}
-        ).sort("updated_at", -1).skip(skip).limit(limit))
+    def get_user_conversations(self, user_id: str, skip: int = 0, limit: int = 50, keyword: Optional[str] = None) -> List[dict]:
+        query: dict = {"user_id": user_id}
+        if keyword:
+            query["title"] = {"$regex": keyword, "$options": "i"}
+
+        conversations = list(self.collection.find(query).sort([
+            ("is_pinned", -1),
+            ("updated_at", -1)
+        ]).skip(skip).limit(limit))
         
         for conversation in conversations:
             conversation["id"] = str(conversation["_id"])
+            if "is_pinned" not in conversation:
+                conversation["is_pinned"] = False
         
         return conversations
     
@@ -74,6 +82,18 @@ class ConversationService:
         except:
             pass
         return False
+
+    def set_conversation_pinned(self, conversation_id: str, user_id: str, is_pinned: bool) -> Optional[dict]:
+        try:
+            result = self.collection.update_one(
+                {"_id": ObjectId(conversation_id), "user_id": user_id},
+                {"$set": {"is_pinned": is_pinned, "updated_at": datetime.utcnow()}}
+            )
+            if result.modified_count >= 0:
+                return self.get_conversation(conversation_id, user_id)
+        except:
+            pass
+        return None
 
 
 class MessageService:

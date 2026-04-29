@@ -1,6 +1,12 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from typing import List
-from app.models.schemas import ConversationCreate, ConversationResponse, MessageCreate, MessageResponse
+from app.models.schemas import (
+    ConversationCreate,
+    ConversationResponse,
+    ConversationPinUpdate,
+    MessageCreate,
+    MessageResponse,
+)
 from app.services.conversation_service import conversation_service, message_service
 from app.api.auth import get_current_active_user
 
@@ -20,9 +26,15 @@ async def create_conversation(
 async def get_conversations(
     skip: int = Query(0, ge=0),
     limit: int = Query(50, ge=1, le=100),
+    keyword: str = Query("", description="按标题搜索"),
     current_user: dict = Depends(get_current_active_user)
 ):
-    conversations = conversation_service.get_user_conversations(current_user["id"], skip=skip, limit=limit)
+    conversations = conversation_service.get_user_conversations(
+        current_user["id"],
+        skip=skip,
+        limit=limit,
+        keyword=keyword or None,
+    )
     return conversations
 
 
@@ -64,6 +76,22 @@ async def delete_conversation(
     return {"message": "对话已删除"}
 
 
+@router.patch("/conversations/{conversation_id}/pin", response_model=ConversationResponse)
+async def pin_conversation(
+    conversation_id: str,
+    payload: ConversationPinUpdate,
+    current_user: dict = Depends(get_current_active_user)
+):
+    conversation = conversation_service.set_conversation_pinned(
+        conversation_id,
+        current_user["id"],
+        payload.is_pinned,
+    )
+    if not conversation:
+        raise HTTPException(status_code=404, detail="对话不存在")
+    return conversation
+
+
 @router.post("/conversations/{conversation_id}/messages", response_model=MessageResponse)
 async def create_message(
     conversation_id: str,
@@ -75,6 +103,7 @@ async def create_message(
     if not conversation:
         raise HTTPException(status_code=404, detail="对话不存在")
     
+    message_data.conversation_id = conversation_id
     message = await message_service.create_message(current_user["id"], message_data)
     return message
 

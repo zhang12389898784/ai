@@ -166,16 +166,6 @@ const NotificationsPage: React.FC = () => {
                           已读
                         </Button>
                       ),
-                      <Button
-                        key="delete"
-                        type="link"
-                        size="small"
-                        danger
-                        icon={<DeleteOutlined />}
-                        onClick={() => handleDelete(item.id)}
-                      >
-                        删除
-                      </Button>
                     ].filter(Boolean)}
                   >
                     <List.Item.Meta

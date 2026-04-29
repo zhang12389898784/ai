@@ -59,6 +59,8 @@ class DocumentUpdate(BaseModel):
 class DocumentResponse(DocumentBase):
     id: str
     user_id: str
+    is_deleted: bool = False
+    deleted_at: Optional[datetime] = None
     created_at: datetime
     updated_at: datetime
     
@@ -87,6 +89,19 @@ class Token(BaseModel):
 
 class TokenData(BaseModel):
     username: Optional[str] = None
+
+
+class ForgotPasswordRequest(BaseModel):
+    username: str
+    email: EmailStr
+    new_password: str = Field(..., min_length=6)
+
+    @field_validator('new_password')
+    @classmethod
+    def validate_new_password(cls, v):
+        if len(v.encode('utf-8')) > 72:
+            return v[:72]
+        return v
 
 
 class AIModel(str, Enum):
@@ -198,6 +213,7 @@ class ConversationResponse(BaseModel):
     id: str
     title: str
     user_id: str
+    is_pinned: bool = False
     created_at: datetime
     updated_at: datetime
     
@@ -212,6 +228,10 @@ class MessageBase(BaseModel):
 
 class MessageCreate(MessageBase):
     conversation_id: Optional[str] = None
+
+
+class ConversationPinUpdate(BaseModel):
+    is_pinned: bool
 
 
 class MessageResponse(BaseModel):
@@ -232,6 +252,7 @@ class WritingTemplateBase(BaseModel):
     template_type: WritingTemplateType
     content: str = Field(..., min_length=1, max_length=5000)
     tags: List[str] = []
+    is_system: bool = False
 
 
 class WritingTemplateCreate(WritingTemplateBase):
@@ -255,9 +276,10 @@ class WritingTemplateResponse(WritingTemplateBase):
     is_shared: bool = False
     shared_with: List[str] = []
     is_public: bool = False
+    is_system: bool = False
     created_at: datetime
     updated_at: datetime
-    
+
     class Config:
         from_attributes = True
 

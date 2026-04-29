@@ -76,6 +76,7 @@ export interface WritingTemplate {
   is_shared: boolean;
   shared_with: string[];
   is_public: boolean;
+  is_system: boolean;
   created_at: string;
   updated_at: string;
 }

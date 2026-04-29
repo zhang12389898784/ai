@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Layout, Button, Space, Typography, Modal, Input, message, Tag, Card } from 'antd';
-import { SaveOutlined, EditOutlined, FileTextOutlined, MessageOutlined, BulbOutlined } from '@ant-design/icons';
+import { Layout, Button, Space, Typography, Modal, Input, message, Tag, Card, Switch, Divider } from 'antd';
+import { SaveOutlined, EditOutlined, FileTextOutlined, MessageOutlined, BulbOutlined, EyeOutlined } from '@ant-design/icons';
 import ReactMarkdown from 'react-markdown';
 import bookService, { type Book } from '../services/book';
 import chapterService, { type Chapter } from '../services/chapter';
@@ -17,6 +17,7 @@ const ChapterEditPage: React.FC = () => {
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
   const [aiPrompt, setAiPrompt] = useState('');
   const [aiOperation, setAiOperation] = useState<'generate' | 'polish' | 'continue'>('generate');
+  const [isEditing, setIsEditing] = useState(false);
   const pathParts = window.location.pathname.split('/');
   const bookId = pathParts[pathParts.length - 3];
   const chapterId = pathParts[pathParts.length - 1];
@@ -224,7 +225,18 @@ const ChapterEditPage: React.FC = () => {
 
       <Layout style={{ marginLeft: 260, minHeight: '100vh' }}>
         <Content style={{ padding: '24px', maxWidth: '800px' }}>
-          <Title level={2}>{chapter.title}</Title>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <Title level={2}>{chapter.title}</Title>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span>{isEditing ? '编辑模式' : '预览模式'}</span>
+              <Switch
+                checked={isEditing}
+                onChange={(checked) => setIsEditing(checked)}
+                checkedChildren={<EditOutlined />}
+                unCheckedChildren={<EyeOutlined />}
+              />
+            </div>
+          </div>
           <Tag color="blue">字数：{content.length}</Tag>
 
           <div style={{ marginTop: 24 }}>
@@ -234,9 +246,31 @@ const ChapterEditPage: React.FC = () => {
                 boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
               }}
             >
-              <ReactMarkdown>
-                {content}
-              </ReactMarkdown>
+              {isEditing ? (
+                <TextArea
+                  value={content}
+                  onChange={(e) => setContent(e.target.value)}
+                  placeholder="请输入章节内容..."
+                  autoSize={{ minRows: 15, maxRows: 50 }}
+                  style={{
+                    fontSize: 16,
+                    lineHeight: 1.8,
+                    padding: '16px',
+                    border: '1px solid #d9d9d9',
+                    borderRadius: 8
+                  }}
+                />
+              ) : (
+                <div style={{
+                  fontSize: 16,
+                  lineHeight: 1.8,
+                  whiteSpace: 'pre-wrap'
+                }}>
+                  <ReactMarkdown>
+                    {content || '暂无内容'}
+                  </ReactMarkdown>
+                </div>
+              )}
             </Card>
           </div>
         </Content>

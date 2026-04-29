@@ -456,11 +456,11 @@ async def update_share_status(
     if status_update.status == "approved":
         notification_type = NotificationType.SHARE_APPROVED
         title = "分享审核通过"
-        content = f"您的分享《{share.get('book_title', '')}》已通过审核"
+        content = f"您的分享已通过审核"
     else:
         notification_type = NotificationType.SHARE_REJECTED
         title = "分享审核未通过"
-        content = f"您的分享《{share.get('book_title', '')}》未通过审核"
+        content = f"您的分享未通过审核"
 
     await notification_service.create_notification(
         user_id=share.get("user_id"),

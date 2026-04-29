@@ -16,6 +16,8 @@ class DocumentService:
             "title": document_data.title,
             "content": document_data.content,
             "tags": document_data.tags,
+            "is_deleted": False,
+            "deleted_at": None,
             "created_at": datetime.utcnow(),
             "updated_at": datetime.utcnow()
         }
@@ -30,7 +32,8 @@ class DocumentService:
         try:
             document = self.collection.find_one({
                 "_id": ObjectId(document_id),
-                "user_id": user_id
+                "user_id": user_id,
+                "is_deleted": {"$ne": True}
             })
             if document:
                 document["id"] = str(document["_id"])
@@ -44,9 +47,14 @@ class DocumentService:
         user_id: str,
         skip: int = 0,
         limit: int = 20,
-        tag: Optional[str] = None
+        tag: Optional[str] = None,
+        include_deleted: bool = False
     ) -> List[dict]:
         query = {"user_id": user_id}
+        if not include_deleted:
+            query["is_deleted"] = {"$ne": True}
+        else:
+            query["is_deleted"] = True
         if tag:
             query["tags"] = tag
         
@@ -73,7 +81,7 @@ class DocumentService:
                 update_dict["tags"] = document_data.tags
             
             result = self.collection.update_one(
-                {"_id": ObjectId(document_id), "user_id": user_id},
+                {"_id": ObjectId(document_id), "user_id": user_id, "is_deleted": {"$ne": True}},
                 {"$set": update_dict}
             )
             
@@ -85,11 +93,18 @@ class DocumentService:
     
     def delete_document(self, document_id: str, user_id: str) -> bool:
         try:
-            result = self.collection.delete_one({
+            result = self.collection.update_one({
                 "_id": ObjectId(document_id),
-                "user_id": user_id
+                "user_id": user_id,
+                "is_deleted": {"$ne": True}
+            }, {
+                "$set": {
+                    "is_deleted": True,
+                    "deleted_at": datetime.utcnow(),
+                    "updated_at": datetime.utcnow()
+                }
             })
-            return result.deleted_count > 0
+            return result.modified_count > 0
         except:
             return False
     
@@ -102,6 +117,7 @@ class DocumentService:
     ) -> List[dict]:
         query = {
             "user_id": user_id,
+            "is_deleted": {"$ne": True},
             "$or": [
                 {"title": {"$regex": keyword, "$options": "i"}},
                 {"content": {"$regex": keyword, "$options": "i"}}
@@ -114,6 +130,16 @@ class DocumentService:
             document["id"] = str(document["_id"])
             documents.append(document)
         return documents
+
+    def restore_document(self, document_id: str, user_id: str) -> bool:
+        try:
+            result = self.collection.update_one(
+                {"_id": ObjectId(document_id), "user_id": user_id, "is_deleted": True},
+                {"$set": {"is_deleted": False, "deleted_at": None, "updated_at": datetime.utcnow()}}
+            )
+            return result.modified_count > 0
+        except:
+            return False
 
 
 document_service = DocumentService()

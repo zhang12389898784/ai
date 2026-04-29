@@ -72,10 +72,10 @@ const ChatPage: React.FC = () => {
     inputValue,
     setInputValue,
     loading,
-    selectedAction,
+    selectedTemplate,
     messagesEndRef,
     handleSend,
-    handleQuickAction,
+    handleTemplateSelect,
     loadMessages,
     clearMessages,
   } = useChat({
@@ -119,8 +119,8 @@ const ChatPage: React.FC = () => {
 
   const handleRefine = useCallback((content: string) => {
     setInputValue(`请对以下内容进行精细修改：\n${content}`);
-    handleQuickAction('创意写作');
-  }, [setInputValue, handleQuickAction]);
+    handleTemplateSelect({ title: '创意写作', content: '帮我进行一轮创意写作头脑风暴，先给出3个方向。' });
+  }, [setInputValue, handleTemplateSelect]);
 
   const handleCopy = useCallback((_content: string) => {
     message.success('已复制到剪贴板');
@@ -138,9 +138,8 @@ const ChatPage: React.FC = () => {
   );
 
   const handleEmptyStateAction = useCallback((actionKey: string, prompt: string) => {
-    setInputValue(prompt);
-    handleQuickAction(actionKey);
-  }, [handleQuickAction, setInputValue]);
+    handleTemplateSelect({ title: actionKey, content: prompt });
+  }, [handleTemplateSelect]);
 
   return (
     <Layout
@@ -291,9 +290,9 @@ const ChatPage: React.FC = () => {
           value={inputValue}
           onChange={setInputValue}
           onSend={handleSend}
-          onQuickAction={handleQuickAction}
+          onSelectTemplate={handleTemplateSelect}
           loading={loading}
-          selectedAction={selectedAction}
+          selectedTemplate={selectedTemplate}
           isMobile={isMobile}
         />
       </Layout>

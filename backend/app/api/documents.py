@@ -26,13 +26,15 @@ async def get_documents(
     skip: int = Query(0, ge=0),
     limit: int = Query(20, ge=1, le=100),
     tag: Optional[str] = None,
+    include_deleted: bool = Query(False),
     current_user: dict = Depends(get_current_active_user)
 ):
     documents = document_service.get_user_documents(
         current_user["id"],
         skip=skip,
         limit=limit,
-        tag=tag
+        tag=tag,
+        include_deleted=include_deleted
     )
     return documents
 
@@ -73,6 +75,17 @@ async def delete_document(
     if not success:
         raise HTTPException(status_code=404, detail="文档不存在")
     return {"message": "文档已删除"}
+
+
+@router.post("/{document_id}/restore")
+async def restore_document(
+    document_id: str,
+    current_user: dict = Depends(get_current_active_user)
+):
+    success = document_service.restore_document(document_id, current_user["id"])
+    if not success:
+        raise HTTPException(status_code=404, detail="回收站中不存在该文档")
+    return {"message": "文档已恢复"}
 
 
 @router.get("/search/{keyword}", response_model=List[DocumentResponse])
