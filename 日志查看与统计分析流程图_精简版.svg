@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1900px" height="1700px" viewBox="0 0 1900 1700" style="background:#ffffff;">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,4 L0,8 Z" fill="#000000"/>
+    </marker>
+    <style><![CDATA[
+      text { font-family: Helvetica, Arial, sans-serif; fill: #000000; font-size: 26px; }
+      .shape { fill: #ffffff; stroke: #000000; stroke-width: 1.8; }
+      .line { fill: none; stroke: #000000; stroke-width: 1.8; marker-end: url(#arrow); }
+      .lbl { font-size: 22px; }
+    ]]></style>
+  </defs>
+  <rect x="0" y="0" width="1900" height="1700" fill="#ffffff"/>
+
+  <ellipse class="shape" cx="950" cy="90" rx="95" ry="30"/>
+  <text x="950" y="98" text-anchor="middle">开始</text>
+
+  <rect class="shape" x="690" y="170" width="520" height="90"/>
+  <text x="950" y="225" text-anchor="middle">进入日志/统计分析页面</text>
+
+  <rect class="shape" x="620" y="320" width="660" height="90"/>
+  <text x="950" y="375" text-anchor="middle">前端请求日志数据与统计结果</text>
+
+  <polygon class="shape" points="950,470 1210,600 950,730 690,600"/>
+  <text x="950" y="610" text-anchor="middle">管理员权限校验通过？</text>
+
+  <rect class="shape" x="560" y="790" width="780" height="90"/>
+  <text x="950" y="845" text-anchor="middle">汇总用户/书籍/分享/操作记录数据</text>
+
+  <rect class="shape" x="650" y="940" width="600" height="90"/>
+  <text x="950" y="995" text-anchor="middle">返回日志与统计结果给前端</text>
+
+  <rect class="shape" x="620" y="1090" width="660" height="90"/>
+  <text x="950" y="1145" text-anchor="middle">前端以图表/列表展示系统状态</text>
+
+  <ellipse class="shape" cx="950" cy="1310" rx="95" ry="30"/>
+  <text x="950" y="1318" text-anchor="middle">结束</text>
+
+  <path class="line" d="M950,120 L950,170"/>
+  <path class="line" d="M950,260 L950,320"/>
+  <path class="line" d="M950,410 L950,470"/>
+
+  <path class="line" d="M690,600 L390,600 L390,375 L620,375"/>
+  <text class="lbl" x="540" y="578" text-anchor="middle">否</text>
+  <path class="line" d="M950,730 L950,790"/>
+  <text class="lbl" x="980" y="760">是</text>
+
+  <path class="line" d="M950,880 L950,940"/>
+  <path class="line" d="M950,1030 L950,1090"/>
+  <path class="line" d="M950,1180 L950,1280"/>
+
+</svg>

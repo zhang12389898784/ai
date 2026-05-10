@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1900px" height="1800px" viewBox="0 0 1900 1800" style="background:#ffffff;">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,4 L0,8 Z" fill="#000000"/>
+    </marker>
+    <style><![CDATA[
+      text { font-family: Helvetica, Arial, sans-serif; fill: #000000; font-size: 26px; }
+      .shape { fill: #ffffff; stroke: #000000; stroke-width: 1.8; }
+      .line { fill: none; stroke: #000000; stroke-width: 1.8; marker-end: url(#arrow); }
+      .lbl { font-size: 22px; }
+    ]]></style>
+  </defs>
+  <rect x="0" y="0" width="1900" height="1800" fill="#ffffff"/>
+
+  <ellipse class="shape" cx="950" cy="90" rx="95" ry="30"/>
+  <text x="950" y="98" text-anchor="middle">开始</text>
+
+  <rect class="shape" x="700" y="170" width="500" height="90"/>
+  <text x="950" y="225" text-anchor="middle">进入系统设置页面</text>
+
+  <rect class="shape" x="640" y="320" width="620" height="90"/>
+  <text x="950" y="375" text-anchor="middle">加载并展示当前写作模板列表</text>
+
+  <polygon class="shape" points="950,470 1210,600 950,730 690,600"/>
+  <text x="950" y="610" text-anchor="middle">发起新增/修改/删除？</text>
+
+  <polygon class="shape" points="680,790 1260,790 1200,900 620,900"/>
+  <text x="940" y="855" text-anchor="middle">输入或编辑模板名称、内容与配置</text>
+
+  <rect class="shape" x="620" y="960" width="660" height="90"/>
+  <text x="950" y="1015" text-anchor="middle">提交模板数据到后端</text>
+
+  <polygon class="shape" points="950,1110 1210,1240 950,1370 690,1240"/>
+  <text x="950" y="1250" text-anchor="middle">身份校验与存储更新成功？</text>
+
+  <rect class="shape" x="650" y="1430" width="600" height="90"/>
+  <text x="950" y="1485" text-anchor="middle">刷新模板列表并展示最新信息</text>
+
+  <ellipse class="shape" cx="950" cy="1700" rx="95" ry="30"/>
+  <text x="950" y="1708" text-anchor="middle">结束</text>
+
+  <path class="line" d="M950,120 L950,170"/>
+  <path class="line" d="M950,260 L950,320"/>
+  <path class="line" d="M950,410 L950,470"/>
+  <path class="line" d="M690,600 L390,600 L390,375 L640,375"/>
+  <text class="lbl" x="540" y="578" text-anchor="middle">否</text>
+  <path class="line" d="M950,730 L950,790"/>
+  <text class="lbl" x="980" y="760">是</text>
+  <path class="line" d="M950,900 L950,960"/>
+  <path class="line" d="M950,1050 L950,1110"/>
+  <path class="line" d="M690,1240 L390,1240 L390,855 L620,855"/>
+  <text class="lbl" x="540" y="1218" text-anchor="middle">否</text>
+  <path class="line" d="M950,1370 L950,1430"/>
+  <text class="lbl" x="980" y="1400">是</text>
+  <path class="line" d="M950,1520 L950,1670"/>
+
+</svg>

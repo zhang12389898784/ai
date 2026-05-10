@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1300" viewBox="0 0 1800 1300">
+  <defs>
+    <style><![CDATA[
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #111; font-size: 26px; }
+      .title { font-size: 34px; font-weight: 700; }
+      .center { fill: #ffffff; stroke: #000000; stroke-width: 2.2; }
+      .attrbox { fill: #ffffff; stroke: #000000; stroke-width: 2; }
+      .line { fill: none; stroke: #000000; stroke-width: 2; }
+      .attr { font-size: 24px; }
+    ]]></style>
+  </defs>
+  <line class="line" x1="900.0" y1="228.0" x2="900.0" y2="565.0"/>
+  <line class="line" x1="1208.9" y1="408.6" x2="791.2" y2="565.0"/>
+  <line class="line" x1="1227.0" y1="834.2" x2="1080.0" y2="708.5"/>
+  <line class="line" x1="990.1" y1="1064.9" x2="915.0" y2="735.0"/>
+  <line class="line" x1="482.8" y1="904.1" x2="798.7" y2="735.0"/>
+  <line class="line" x1="577.0" y1="499.4" x2="720.0" y2="733.9"/>
+  <line class="line" x1="723.8" y1="272.0" x2="939.6" y2="565.0"/>
+  <rect class="center" x="720.0" y="565.0" width="360" height="170" rx="16" ry="16"/>
+  <text class="title" x="900" y="640" text-anchor="middle">用户表</text>
+  <text x="900" y="686" text-anchor="middle">users</text>
+  <rect class="attrbox" x="780.0" y="132.0" width="240" height="96" rx="10" ry="10"/>
+  <text class="attr" x="900.0" y="192.0" text-anchor="middle">主键ID</text>
+  <rect class="attrbox" x="1150.4" y="312.6" width="240" height="96" rx="10" ry="10"/>
+  <text class="attr" x="1270.4" y="372.6" text-anchor="middle">用户名</text>
+  <rect class="attrbox" x="1227.0" y="747.2" width="240" height="96" rx="10" ry="10"/>
+  <text class="attr" x="1347.0" y="807.2" text-anchor="middle">邮箱</text>
+  <rect class="attrbox" x="861.6" y="1064.9" width="240" height="96" rx="10" ry="10"/>
+  <text class="attr" x="981.6" y="1124.9" text-anchor="middle">密码哈希</text>
+  <rect class="attrbox" x="420.0" y="904.1" width="240" height="96" rx="10" ry="10"/>
+  <text class="attr" x="540.0" y="964.1" text-anchor="middle">角色</text>
+  <rect class="attrbox" x="354.0" y="403.4" width="240" height="96" rx="10" ry="10"/>
+  <text class="attr" x="474.0" y="463.4" text-anchor="middle">是否启用</text>
+  <rect class="attrbox" x="581.4" y="176.0" width="240" height="96" rx="10" ry="10"/>
+  <text class="attr" x="701.4" y="236.0" text-anchor="middle">创建时间</text>
+</svg>

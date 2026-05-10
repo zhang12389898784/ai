@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980">
+  <defs>
+    <style><![CDATA[
+      text { font-family: Helvetica, Arial, sans-serif; fill: #111; font-size: 26px; }
+      .shape { fill: #ffffff; stroke: #000000; stroke-width: 2; }
+      .head { fill: #f3f3f3; stroke: #000000; stroke-width: 2; }
+      .title { font-size: 34px; font-weight: 700; }
+      .attr { font-size: 24px; }
+      .hint { font-size: 22px; }
+    ]]></style>
+  </defs>
+  <rect class="shape" x="300" y="120" width="800" height="720" rx="14" ry="14"/>
+  <rect class="head" x="300" y="120" width="800" height="88" rx="14" ry="14"/>
+  <text class="title" x="700.0" y="176" text-anchor="middle">users</text>
+  <text class="attr" x="328" y="260">_id: ObjectId</text>
+  <text class="hint" x="1072" y="260" text-anchor="end">PK</text>
+  <line x1="320" y1="278" x2="1080" y2="278" stroke="#d7d7d7" stroke-width="1"/>
+  <text class="attr" x="328" y="338">username: String(3-50)</text>
+  <text class="hint" x="1072" y="338" text-anchor="end">UQ</text>
+  <line x1="320" y1="356" x2="1080" y2="356" stroke="#d7d7d7" stroke-width="1"/>
+  <text class="attr" x="328" y="416">email: Email</text>
+  <text class="hint" x="1072" y="416" text-anchor="end">UQ</text>
+  <line x1="320" y1="434" x2="1080" y2="434" stroke="#d7d7d7" stroke-width="1"/>
+  <text class="attr" x="328" y="494">password_hash: String</text>
+  <line x1="320" y1="512" x2="1080" y2="512" stroke="#d7d7d7" stroke-width="1"/>
+  <text class="attr" x="328" y="572">role: Enum(user|admin)</text>
+  <line x1="320" y1="590" x2="1080" y2="590" stroke="#d7d7d7" stroke-width="1"/>
+  <text class="attr" x="328" y="650">is_active: Boolean</text>
+  <line x1="320" y1="668" x2="1080" y2="668" stroke="#d7d7d7" stroke-width="1"/>
+  <text class="attr" x="328" y="728">created_at: DateTime</text>
+  <line x1="320" y1="746" x2="1080" y2="746" stroke="#d7d7d7" stroke-width="1"/>
+</svg>

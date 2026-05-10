@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1400" height="1000" fill="#ffffff"/>
+  <line x1="700.00" y1="455.00" x2="700.00" y2="234.00" stroke="#111111" stroke-width="2"/>
+  <line x1="791.70" y1="455.00" x2="1028.06" y2="339.00" stroke="#111111" stroke-width="2"/>
+  <line x1="820.00" y1="516.85" x2="1099.43" y2="556.10" stroke="#111111" stroke-width="2"/>
+  <line x1="735.22" y1="545.00" x2="886.08" y2="737.79" stroke="#111111" stroke-width="2"/>
+  <line x1="664.78" y1="545.00" x2="512.85" y2="739.15" stroke="#111111" stroke-width="2"/>
+  <line x1="580.00" y1="516.85" x2="300.57" y2="556.10" stroke="#111111" stroke-width="2"/>
+  <line x1="608.30" y1="455.00" x2="371.94" y2="339.00" stroke="#111111" stroke-width="2"/>
+  <rect x="580.00" y="455.00" width="240" height="90" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="700.00" y="512.00" text-anchor="middle" font-size="36" fill="#111111">分享</text>
+  <ellipse cx="700.00" cy="180.00" rx="112" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="700.00" y="192.00" text-anchor="middle" font-size="24" fill="#111111">分享id</text>
+  <ellipse cx="1106.55" cy="300.48" rx="112" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="1106.55" y="312.48" text-anchor="middle" font-size="24" fill="#111111">书籍id</text>
+  <ellipse cx="1206.96" cy="571.21" rx="112" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="1206.96" y="583.21" text-anchor="middle" font-size="24" fill="#111111">用户id</text>
+  <ellipse cx="925.62" cy="788.31" rx="112" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="925.62" y="800.31" text-anchor="middle" font-size="24" fill="#111111">分享描述</text>
+  <ellipse cx="474.38" cy="788.31" rx="93" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="474.38" y="800.31" text-anchor="middle" font-size="24" fill="#111111">点赞数</text>
+  <ellipse cx="193.04" cy="571.21" rx="112" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="193.04" y="583.21" text-anchor="middle" font-size="24" fill="#111111">审核状态</text>
+  <ellipse cx="293.45" cy="300.48" rx="112" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="293.45" y="312.48" text-anchor="middle" font-size="24" fill="#111111">创建时间</text>
+</svg>

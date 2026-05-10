@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1400" height="1000" fill="#ffffff"/>
+  <line x1="700.00" y1="455.00" x2="700.00" y2="234.00" stroke="#111111" stroke-width="2"/>
+  <line x1="761.36" y1="455.00" x2="972.72" y2="299.99" stroke="#111111" stroke-width="2"/>
+  <line x1="820.00" y1="486.98" x2="1102.83" y2="456.29" stroke="#111111" stroke-width="2"/>
+  <line x1="820.00" y1="542.64" x2="1060.17" y2="627.97" stroke="#111111" stroke-width="2"/>
+  <line x1="726.62" y1="545.00" x2="847.14" y2="748.77" stroke="#111111" stroke-width="2"/>
+  <line x1="673.38" y1="545.00" x2="552.86" y2="748.77" stroke="#111111" stroke-width="2"/>
+  <line x1="580.00" y1="542.64" x2="339.83" y2="627.97" stroke="#111111" stroke-width="2"/>
+  <line x1="580.00" y1="486.98" x2="297.17" y2="456.29" stroke="#111111" stroke-width="2"/>
+  <line x1="638.64" y1="455.00" x2="427.28" y2="299.99" stroke="#111111" stroke-width="2"/>
+  <rect x="580.00" y="455.00" width="240" height="90" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="700.00" y="512.00" text-anchor="middle" font-size="36" fill="#111111">文档</text>
+  <ellipse cx="700.00" cy="180.00" rx="112" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="700.00" y="192.00" text-anchor="middle" font-size="24" fill="#111111">文档id</text>
+  <ellipse cx="1034.25" cy="254.87" rx="112" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="1034.25" y="266.87" text-anchor="middle" font-size="24" fill="#111111">用户id</text>
+  <ellipse cx="1212.10" cy="444.43" rx="112" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="1212.10" y="456.43" text-anchor="middle" font-size="24" fill="#111111">文档标题</text>
+  <ellipse cx="1150.33" cy="660.00" rx="112" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="1150.33" y="672.00" text-anchor="middle" font-size="24" fill="#111111">文档内容</text>
+  <ellipse cx="877.85" cy="800.70" rx="112" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="877.85" y="812.70" text-anchor="middle" font-size="24" fill="#111111">标签列表</text>
+  <ellipse cx="522.15" cy="800.70" rx="112" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="522.15" y="812.70" text-anchor="middle" font-size="24" fill="#111111">删除标记</text>
+  <ellipse cx="249.67" cy="660.00" rx="112" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="249.67" y="672.00" text-anchor="middle" font-size="24" fill="#111111">删除时间</text>
+  <ellipse cx="187.90" cy="444.43" rx="112" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="187.90" y="456.43" text-anchor="middle" font-size="24" fill="#111111">创建时间</text>
+  <ellipse cx="365.75" cy="254.87" rx="112" ry="54" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="365.75" y="266.87" text-anchor="middle" font-size="24" fill="#111111">更新时间</text>
+</svg>

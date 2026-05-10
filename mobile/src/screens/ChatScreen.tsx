@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { View, StyleSheet, FlatList, KeyboardAvoidingView, Platform, Alert, Dimensions, TouchableOpacity } from 'react-native';
-import { TextInput, IconButton, Card, Text, Avatar, Button, Chip, Appbar, Portal, Modal, Surface, Divider } from 'react-native-paper';
+import { TextInput, IconButton, Card, Text, Button, Chip, Portal, Modal, Divider } from 'react-native-paper';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuthStore } from '../store/useAuthStore';
 import { useChat } from '../hooks/useChat';
 import { useConversations } from '../hooks/useConversations';
 import { WRITING_TEMPLATES } from '../services/template';
+import SimpleMarkdown from '../components/SimpleMarkdown';
 
 const { width, height } = Dimensions.get('window');
 
@@ -18,11 +20,13 @@ const TOOL_PROMPTS: Record<string, string> = {
 };
 
 const ChatScreen = () => {
+  const insets = useSafeAreaInsets();
   const logout = useAuthStore((state) => state.logout);
   const [currentConversationId, setCurrentConversationId] = useState<string | null>(null);
   const [activeTool, setActiveTool] = useState<keyof typeof TOOL_PROMPTS | null>(null);
   const [activePanel, setActivePanel] = useState<'tools' | 'templates' | null>(null);
   const [isDrawerVisible, setIsDrawerVisible] = useState(false);
+  const bottomInset = useMemo(() => Math.max(insets.bottom, 8), [insets.bottom]);
 
   const {
     conversations,
@@ -60,33 +64,58 @@ const ChatScreen = () => {
     setActiveTool(null);
   };
 
-  const renderItem = ({ item }: { item: (typeof messages)[number] }) => (
+  const latestMessage = messages[messages.length - 1];
+
+  const renderItem = ({ item }: { item: (typeof messages)[number] }) => {
+    const isStreamingAssistant = loading && item.role === 'assistant' && item.id === latestMessage?.id;
+
+    return (
     <View style={[styles.messageContainer, item.role === 'user' ? styles.userMessage : styles.aiMessage]}>
       <Card style={[styles.card, item.role === 'user' ? styles.userCard : styles.aiCard]}>
         <Card.Content style={styles.cardContent}>
-          <Text style={item.role === 'user' ? styles.userText : styles.aiText}>{item.content}</Text>
+          {item.role === 'user' ? (
+            <Text style={styles.userText}>{item.content}</Text>
+          ) : isStreamingAssistant ? (
+            <Text style={styles.aiText}>{item.content || ' '}</Text>
+          ) : (
+            <SimpleMarkdown content={item.content || ' '} />
+          )}
         </Card.Content>
       </Card>
     </View>
-  );
+    );
+  };
 
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
       style={styles.container}
     >
-      <Appbar.Header style={styles.appbar} mode="center-aligned">
-        <Appbar.Action icon="menu" onPress={() => setIsDrawerVisible(true)} />
-        <Appbar.Content 
-          title={conversations.find(c => c.id === currentConversationId)?.title || "AI 写作助手"} 
-          titleStyle={styles.appbarTitle} 
-        />
-        <Appbar.Action icon="plus" onPress={() => {
-          createConversation();
-          setIsDrawerVisible(false);
-        }} />
-      </Appbar.Header>
+      <View style={styles.headerBar}>
+        <TouchableOpacity
+          style={styles.headerAction}
+          activeOpacity={0.7}
+          onPress={() => setIsDrawerVisible(true)}
+        >
+          <IconButton icon="menu" size={22} iconColor="#111827" style={styles.headerIconButton} />
+        </TouchableOpacity>
+        <View style={styles.headerTitleWrap}>
+          <Text style={styles.headerTitle} numberOfLines={1}>
+            {conversations.find(c => c.id === currentConversationId)?.title || 'AI 写作助手'}
+          </Text>
+        </View>
+        <TouchableOpacity
+          style={styles.headerAction}
+          activeOpacity={0.7}
+          onPress={() => {
+            createConversation();
+            setIsDrawerVisible(false);
+          }}
+        >
+          <IconButton icon="plus" size={22} iconColor="#111827" style={styles.headerIconButton} />
+        </TouchableOpacity>
+      </View>
 
       <FlatList
         data={messages}
@@ -96,7 +125,7 @@ const ChatScreen = () => {
         style={styles.messageList}
       />
 
-      <View style={styles.bottomWrap}>
+      <View style={[styles.bottomWrap, { paddingBottom: bottomInset }]}>
         {messages.length > 0 && (
           <View style={styles.floatingActionBar}>
             {loading ? (
@@ -283,17 +312,42 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F5F7FA',
   },
-  appbar: {
+  headerBar: {
     backgroundColor: '#fff',
-    elevation: 4,
+    minHeight: 56,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: '#e5e7eb',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 4,
+    elevation: 4,
   },
-  appbarTitle: {
-    fontSize: 16,
-    fontWeight: '600',
+  headerAction: {
+    width: 48,
+    height: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headerIconButton: {
+    margin: 0,
+  },
+  headerTitleWrap: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    minWidth: 0,
+    paddingHorizontal: 8,
+  },
+  headerTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: '#111827',
+    textAlign: 'center',
+    width: '100%',
   },
   listContent: {
     padding: 16,
@@ -390,7 +444,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     paddingHorizontal: 8,
     paddingTop: 8,
-    paddingBottom: Platform.OS === 'ios' ? 24 : 12,
+    paddingBottom: Platform.OS === 'ios' ? 12 : 8,
   },
   togglePanelBtn: {
     marginBottom: 4,

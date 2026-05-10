@@ -174,7 +174,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-active) 50%, #3730a3 100%);
+  background-image:
+    linear-gradient(135deg, rgba(79, 70, 229, 0.92) 0%, rgba(55, 48, 163, 0.92) 100%),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271600%27%20height%3D%27900%27%20viewBox%3D%270%200%201600%20900%27%3E%3Crect%20width%3D%271600%27%20height%3D%27900%27%20fill%3D%27%230b1020%27/%3E%3Ccircle%20cx%3D%27320%27%20cy%3D%27220%27%20r%3D%27260%27%20fill%3D%27%23ffffff%27%20fill-opacity%3D%270.10%27/%3E%3Ccircle%20cx%3D%271260%27%20cy%3D%27640%27%20r%3D%27340%27%20fill%3D%27%23ffffff%27%20fill-opacity%3D%270.08%27/%3E%3Ccircle%20cx%3D%271140%27%20cy%3D%27180%27%20r%3D%27210%27%20fill%3D%27%23ffffff%27%20fill-opacity%3D%270.06%27/%3E%3Cpath%20d%3D%27M0%2C740%20C260%2C660%20440%2C820%20720%2C760%20C980%2C700%201140%2C560%201600%2C640%20L1600%2C900%20L0%2C900%20Z%27%20fill%3D%27%23ffffff%27%20fill-opacity%3D%270.05%27/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
   position: relative;
   overflow: hidden;
 }
@@ -244,6 +248,16 @@ body {
   color: var(--text-tertiary) !important;
   font-size: 15px !important;
   margin-bottom: 0 !important;
+}
+
+.user-login-agreement {
+  margin-bottom: 0 !important;
+  color: var(--text-tertiary) !important;
+  font-size: 13px !important;
+}
+
+.user-login-agreement a {
+  color: var(--primary-color) !important;
 }
 
 .user-login-button {

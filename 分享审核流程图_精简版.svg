@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1900px" height="1800px" viewBox="0 0 1900 1800" style="background:#ffffff;">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,4 L0,8 Z" fill="#000000"/>
+    </marker>
+    <style><![CDATA[
+      text { font-family: Helvetica, Arial, sans-serif; fill: #000000; font-size: 26px; }
+      .shape { fill: #ffffff; stroke: #000000; stroke-width: 1.8; }
+      .line { fill: none; stroke: #000000; stroke-width: 1.8; marker-end: url(#arrow); }
+      .lbl { font-size: 22px; }
+    ]]></style>
+  </defs>
+  <rect x="0" y="0" width="1900" height="1800" fill="#ffffff"/>
+
+  <ellipse class="shape" cx="950" cy="90" rx="95" ry="30"/>
+  <text x="950" y="98" text-anchor="middle">开始</text>
+
+  <rect class="shape" x="700" y="170" width="500" height="90"/>
+  <text x="950" y="225" text-anchor="middle">进入分享管理页面</text>
+
+  <rect class="shape" x="650" y="320" width="600" height="90"/>
+  <text x="950" y="375" text-anchor="middle">查看分享内容及审核状态</text>
+
+  <polygon class="shape" points="950,470 1210,600 950,730 690,600"/>
+  <text x="950" y="610" text-anchor="middle">待审核内容？</text>
+
+  <polygon class="shape" points="690,790 1250,790 1190,900 630,900"/>
+  <text x="940" y="855" text-anchor="middle">输入审核结果（通过/驳回/删除）</text>
+
+  <rect class="shape" x="620" y="960" width="660" height="90"/>
+  <text x="950" y="1015" text-anchor="middle">提交分享对象与审核结果到后端</text>
+
+  <polygon class="shape" points="950,1110 1210,1240 950,1370 690,1240"/>
+  <text x="950" y="1250" text-anchor="middle">管理员身份校验通过？</text>
+
+  <rect class="shape" x="560" y="1430" width="780" height="90"/>
+  <text x="950" y="1485" text-anchor="middle">更新状态、记录日志并发送通知</text>
+
+  <rect class="shape" x="690" y="1580" width="520" height="90"/>
+  <text x="950" y="1635" text-anchor="middle">前端刷新并展示最新结果</text>
+
+  <ellipse class="shape" cx="950" cy="1760" rx="95" ry="30"/>
+  <text x="950" y="1768" text-anchor="middle">结束</text>
+
+  <path class="line" d="M950,120 L950,170"/>
+  <path class="line" d="M950,260 L950,320"/>
+  <path class="line" d="M950,410 L950,470"/>
+  <path class="line" d="M690,600 L410,600 L410,375 L650,375"/>
+  <text class="lbl" x="550" y="578" text-anchor="middle">否</text>
+  <path class="line" d="M950,730 L950,790"/>
+  <text class="lbl" x="980" y="760">是</text>
+  <path class="line" d="M950,900 L950,960"/>
+  <path class="line" d="M950,1050 L950,1110"/>
+  <path class="line" d="M690,1240 L390,1240 L390,855 L630,855"/>
+  <text class="lbl" x="540" y="1218" text-anchor="middle">否</text>
+  <path class="line" d="M950,1370 L950,1430"/>
+  <text class="lbl" x="980" y="1400">是</text>
+  <path class="line" d="M950,1520 L950,1580"/>
+  <path class="line" d="M950,1670 L950,1730"/>
+
+</svg>

@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1500" viewBox="0 0 2200 1500">
+  <defs>
+    <style><![CDATA[
+      text { font-family: Helvetica, Arial, sans-serif; fill: #111; font-size: 24px; }
+      .title { font-size: 28px; font-weight: 700; }
+      .entity { fill: #fff; stroke: #111; stroke-width: 2; }
+      .header { fill: #f2f2f2; stroke: #111; stroke-width: 2; }
+      .attr { font-size: 20px; }
+      .line { fill: none; stroke: #111; stroke-width: 2; }
+      .card { font-size: 20px; font-weight: 700; }
+      .rel { font-size: 18px; }
+    ]]></style>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#111"/>
+    </marker>
+  </defs>
+  <rect class="entity" x="960" y="80" width="280" height="200" rx="10" ry="10"/>
+  <rect class="header" x="960" y="80" width="280" height="54" rx="10" ry="10"/>
+  <text class="title" x="1100.0" y="116" text-anchor="middle">users</text>
+  <text class="attr" x="976" y="164">_id (PK)</text>
+  <text class="attr" x="976" y="192">username (UQ)</text>
+  <text class="attr" x="976" y="220">email (UQ)</text>
+  <text class="attr" x="976" y="248">password_hash</text>
+  <text class="attr" x="976" y="276">role</text>
+  <text class="attr" x="976" y="304">is_active</text>
+  <text class="attr" x="976" y="332">created_at</text>
+  <rect class="entity" x="160" y="420" width="280" height="180" rx="10" ry="10"/>
+  <rect class="header" x="160" y="420" width="280" height="54" rx="10" ry="10"/>
+  <text class="title" x="300.0" y="456" text-anchor="middle">books</text>
+  <text class="attr" x="176" y="504">_id (PK)</text>
+  <text class="attr" x="176" y="532">user_id (FK)</text>
+  <text class="attr" x="176" y="560">title</text>
+  <text class="attr" x="176" y="588">description</text>
+  <text class="attr" x="176" y="616">created_at</text>
+  <text class="attr" x="176" y="644">updated_at</text>
+  <rect class="entity" x="500" y="420" width="320" height="200" rx="10" ry="10"/>
+  <rect class="header" x="500" y="420" width="320" height="54" rx="10" ry="10"/>
+  <text class="title" x="660.0" y="456" text-anchor="middle">documents</text>
+  <text class="attr" x="516" y="504">_id (PK)</text>
+  <text class="attr" x="516" y="532">user_id (FK)</text>
+  <text class="attr" x="516" y="560">title</text>
+  <text class="attr" x="516" y="588">content</text>
+  <text class="attr" x="516" y="616">tags</text>
+  <text class="attr" x="516" y="644">is_deleted</text>
+  <rect class="entity" x="900" y="420" width="320" height="180" rx="10" ry="10"/>
+  <rect class="header" x="900" y="420" width="320" height="54" rx="10" ry="10"/>
+  <text class="title" x="1060.0" y="456" text-anchor="middle">conversations</text>
+  <text class="attr" x="916" y="504">_id (PK)</text>
+  <text class="attr" x="916" y="532">user_id (FK)</text>
+  <text class="attr" x="916" y="560">title</text>
+  <text class="attr" x="916" y="588">is_pinned</text>
+  <text class="attr" x="916" y="616">created_at</text>
+  <text class="attr" x="916" y="644">updated_at</text>
+  <rect class="entity" x="1300" y="420" width="320" height="200" rx="10" ry="10"/>
+  <rect class="header" x="1300" y="420" width="320" height="54" rx="10" ry="10"/>
+  <text class="title" x="1460.0" y="456" text-anchor="middle">messages</text>
+  <text class="attr" x="1316" y="504">_id (PK)</text>
+  <text class="attr" x="1316" y="532">conversation_id (FK)</text>
+  <text class="attr" x="1316" y="560">user_id (FK)</text>
+  <text class="attr" x="1316" y="588">role</text>
+  <text class="attr" x="1316" y="616">content</text>
+  <text class="attr" x="1316" y="644">timestamp</text>
+  <rect class="entity" x="1700" y="420" width="320" height="210" rx="10" ry="10"/>
+  <rect class="header" x="1700" y="420" width="320" height="54" rx="10" ry="10"/>
+  <text class="title" x="1860.0" y="456" text-anchor="middle">ai_configs</text>
+  <text class="attr" x="1716" y="504">_id (PK)</text>
+  <text class="attr" x="1716" y="532">user_id (FK)</text>
+  <text class="attr" x="1716" y="560">name</text>
+  <text class="attr" x="1716" y="588">ai_model</text>
+  <text class="attr" x="1716" y="616">temperature</text>
+  <text class="attr" x="1716" y="644">max_tokens</text>
+  <text class="attr" x="1716" y="672">is_default</text>
+  <rect class="entity" x="160" y="860" width="320" height="180" rx="10" ry="10"/>
+  <rect class="header" x="160" y="860" width="320" height="54" rx="10" ry="10"/>
+  <text class="title" x="320.0" y="896" text-anchor="middle">user_settings</text>
+  <text class="attr" x="176" y="944">_id (PK)</text>
+  <text class="attr" x="176" y="972">user_id (FK,UQ)</text>
+  <text class="attr" x="176" y="1000">writing_style</text>
+  <text class="attr" x="176" y="1028">privacy</text>
+  <text class="attr" x="176" y="1056">created_at</text>
+  <text class="attr" x="176" y="1084">updated_at</text>
+  <rect class="entity" x="560" y="860" width="360" height="210" rx="10" ry="10"/>
+  <rect class="header" x="560" y="860" width="360" height="54" rx="10" ry="10"/>
+  <text class="title" x="740.0" y="896" text-anchor="middle">prompt_templates</text>
+  <text class="attr" x="576" y="944">_id (PK)</text>
+  <text class="attr" x="576" y="972">user_id (FK)</text>
+  <text class="attr" x="576" y="1000">title</text>
+  <text class="attr" x="576" y="1028">category</text>
+  <text class="attr" x="576" y="1056">is_shared</text>
+  <text class="attr" x="576" y="1084">is_public</text>
+  <text class="attr" x="576" y="1112">updated_at</text>
+  <rect class="entity" x="1040" y="860" width="360" height="210" rx="10" ry="10"/>
+  <rect class="header" x="1040" y="860" width="360" height="54" rx="10" ry="10"/>
+  <text class="title" x="1220.0" y="896" text-anchor="middle">writing_templates</text>
+  <text class="attr" x="1056" y="944">_id (PK)</text>
+  <text class="attr" x="1056" y="972">user_id (FK)</text>
+  <text class="attr" x="1056" y="1000">title</text>
+  <text class="attr" x="1056" y="1028">template_type</text>
+  <text class="attr" x="1056" y="1056">is_system</text>
+  <text class="attr" x="1056" y="1084">is_public</text>
+  <text class="attr" x="1056" y="1112">updated_at</text>
+  <rect class="entity" x="1500" y="860" width="320" height="200" rx="10" ry="10"/>
+  <rect class="header" x="1500" y="860" width="320" height="54" rx="10" ry="10"/>
+  <text class="title" x="1660.0" y="896" text-anchor="middle">shares</text>
+  <text class="attr" x="1516" y="944">_id (PK)</text>
+  <text class="attr" x="1516" y="972">book_id (FK)</text>
+  <text class="attr" x="1516" y="1000">user_id (FK)</text>
+  <text class="attr" x="1516" y="1028">like_count</text>
+  <text class="attr" x="1516" y="1056">status</text>
+  <text class="attr" x="1516" y="1084">created_at</text>
+  <rect class="entity" x="1880" y="860" width="280" height="170" rx="10" ry="10"/>
+  <rect class="header" x="1880" y="860" width="280" height="54" rx="10" ry="10"/>
+  <text class="title" x="2020.0" y="896" text-anchor="middle">shares_likes</text>
+  <text class="attr" x="1896" y="944">_id (PK)</text>
+  <text class="attr" x="1896" y="972">share_id (FK)</text>
+  <text class="attr" x="1896" y="1000">user_id (FK)</text>
+  <text class="attr" x="1896" y="1028">created_at</text>
+  <rect class="entity" x="1880" y="1220" width="280" height="190" rx="10" ry="10"/>
+  <rect class="header" x="1880" y="1220" width="280" height="54" rx="10" ry="10"/>
+  <text class="title" x="2020.0" y="1256" text-anchor="middle">chapters</text>
+  <text class="attr" x="1896" y="1304">_id (PK)</text>
+  <text class="attr" x="1896" y="1332">book_id (FK)</text>
+  <text class="attr" x="1896" y="1360">user_id (FK)</text>
+  <text class="attr" x="1896" y="1388">title</text>
+  <text class="attr" x="1896" y="1416">order</text>
+  <text class="attr" x="1896" y="1444">updated_at</text>
+  <path class="line" d="M 1100.0,280 L 700.0,280 L 700.0,420 L 300.0,420" marker-end="url(#arrow)"/>
+  <text class="card" x="1108.0" y="272">1</text>
+  <text class="card" x="308.0" y="412">N</text>
+  <path class="line" d="M 1100.0,280 L 880.0,280 L 880.0,420 L 660.0,420" marker-end="url(#arrow)"/>
+  <text class="card" x="1108.0" y="272">1</text>
+  <text class="card" x="668.0" y="412">N</text>
+  <path class="line" d="M 1100.0,280 L 1080.0,280 L 1080.0,420 L 1060.0,420" marker-end="url(#arrow)"/>
+  <text class="card" x="1108.0" y="272">1</text>
+  <text class="card" x="1068.0" y="412">N</text>
+  <path class="line" d="M 1100.0,280 L 1280.0,280 L 1280.0,420 L 1460.0,420" marker-end="url(#arrow)"/>
+  <text class="card" x="1108.0" y="272">1</text>
+  <text class="card" x="1468.0" y="412">N</text>
+  <path class="line" d="M 1100.0,280 L 1480.0,280 L 1480.0,420 L 1860.0,420" marker-end="url(#arrow)"/>
+  <text class="card" x="1108.0" y="272">1</text>
+  <text class="card" x="1868.0" y="412">N</text>
+  <path class="line" d="M 1100.0,280 L 710.0,280 L 710.0,860 L 320.0,860" marker-end="url(#arrow)"/>
+  <text class="card" x="1108.0" y="272">1</text>
+  <text class="card" x="328.0" y="852">1</text>
+  <path class="line" d="M 1100.0,280 L 920.0,280 L 920.0,860 L 740.0,860" marker-end="url(#arrow)"/>
+  <text class="card" x="1108.0" y="272">1</text>
+  <text class="card" x="748.0" y="852">N</text>
+  <path class="line" d="M 1100.0,280 L 1160.0,280 L 1160.0,860 L 1220.0,860" marker-end="url(#arrow)"/>
+  <text class="card" x="1108.0" y="272">1</text>
+  <text class="card" x="1228.0" y="852">N</text>
+  <path class="line" d="M 1100.0,280 L 1380.0,280 L 1380.0,860 L 1660.0,860" marker-end="url(#arrow)"/>
+  <text class="card" x="1108.0" y="272">1</text>
+  <text class="card" x="1668.0" y="852">N</text>
+  <path class="line" d="M 1100.0,280 L 1560.0,280 L 1560.0,860 L 2020.0,860" marker-end="url(#arrow)"/>
+  <text class="card" x="1108.0" y="272">1</text>
+  <text class="card" x="2028.0" y="852">N</text>
+  <path class="line" d="M 300.0,600 L 1160.0,600 L 1160.0,1220 L 2020.0,1220" marker-end="url(#arrow)"/>
+  <text class="card" x="308.0" y="592">1</text>
+  <text class="card" x="2028.0" y="1212">N</text>
+  <path class="line" d="M 300.0,600 L 980.0,600 L 980.0,860 L 1660.0,860" marker-end="url(#arrow)"/>
+  <text class="card" x="308.0" y="592">1</text>
+  <text class="card" x="1668.0" y="852">N</text>
+  <path class="line" d="M 1220,510.0 L 1260.0,510.0 L 1260.0,520.0 L 1300,520.0" marker-end="url(#arrow)"/>
+  <text class="card" x="1228" y="502.0">1</text>
+  <text class="card" x="1308" y="512.0">N</text>
+  <path class="line" d="M 1820,960.0 L 1850.0,960.0 L 1850.0,945.0 L 1880,945.0" marker-end="url(#arrow)"/>
+  <text class="card" x="1828" y="952.0">1</text>
+  <text class="card" x="1888" y="937.0">N</text>
+</svg>

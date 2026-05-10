@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Layout, Input, Button, Card, Select, message, Space, Spin, Typography, Divider, Avatar } from 'antd';
-import { ArrowLeftOutlined, SaveOutlined, ThunderboltOutlined, FileTextOutlined, MessageOutlined, UserOutlined, LogoutOutlined, SettingOutlined } from '@ant-design/icons';
+import { Layout, Input, Button, Card, Select, message, Space, Spin, Typography, Divider, Avatar, Grid, Drawer } from 'antd';
+import { ArrowLeftOutlined, SaveOutlined, ThunderboltOutlined, FileTextOutlined, MessageOutlined, UserOutlined, LogoutOutlined, SettingOutlined, MenuOutlined } from '@ant-design/icons';
 import { useNavigate, useParams } from 'react-router-dom';
 import { documentService } from '../services/document';
 import type { Document } from '../services/document';
@@ -10,6 +10,7 @@ const { Content, Sider } = Layout;
 const { TextArea } = Input;
 const { Option } = Select;
 const { Title, Text, Paragraph } = Typography;
+const { useBreakpoint } = Grid;
 
 const DocumentEditPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -23,6 +24,10 @@ const DocumentEditPage: React.FC = () => {
   const [aiLoading, setAiLoading] = useState(false);
   const [aiMode, setAiMode] = useState('generate');
   const [aiPrompt, setAiPrompt] = useState('');
+
+  const screens = useBreakpoint();
+  const isMobile = !screens.md;
+  const [drawerVisible, setDrawerVisible] = useState(false);
 
   useEffect(() => {
     if (id) {
@@ -97,89 +102,118 @@ const DocumentEditPage: React.FC = () => {
     );
   }
 
-  return (
-    <Layout style={{ minHeight: '100vh', background: '#f5f5f5' }}>
-      <Sider
-        width={280}
-        style={{
-          background: '#fff',
-          boxShadow: '2px 0 8px rgba(0,0,0,0.08)',
-          borderRadius: '0 24px 24px 0',
-          marginRight: 24,
-          overflow: 'hidden',
-        }}
-      >
-        <div style={{ padding: '32px 24px', borderBottom: '1px solid #f0f0f0' }}>
-          <Title level={3} style={{ margin: 0, color: '#1890ff' }}>AI写作助手</Title>
-          <Paragraph style={{ margin: '8px 0 0 0', color: '#666', fontSize: 14 }}>
-            智能辅助写作，提升创作效率          </Paragraph>
-        </div>
+  const siderContent = (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <div style={{ padding: '24px 24px', borderBottom: '1px solid #f0f0f0' }}>
+        <Title level={3} style={{ margin: 0, color: '#1890ff' }}>AI写作助手</Title>
+        <Paragraph style={{ margin: '8px 0 0 0', color: '#666', fontSize: 14 }}>
+          智能辅助写作，提升创作效率
+        </Paragraph>
+      </div>
 
-        <div style={{ padding: '24px' }}>
-          <Space orientation="vertical" size="large" style={{ width: '100%' }}>
-            <div>
-              <Text strong style={{ display: 'block', marginBottom: 12, color: '#333' }}>AI功能</Text>
-              <Space orientation="vertical" size="small" style={{ width: '100%' }}>
-                <Button
-                  type="default"
-                  icon={<FileTextOutlined />}
-                  onClick={() => setAiMode('generate')}
-                  style={{ width: '100%', justifyContent: 'flex-start', borderRadius: 8 }}
-                >
-                  生成文本
-                </Button>
-                <Button
-                  type="default"
-                  icon={<MessageOutlined />}
-                  onClick={() => setAiMode('continue')}
-                  style={{ width: '100%', justifyContent: 'flex-start', borderRadius: 8 }}
-                >
-                  续写内容
-                </Button>
-                <Button
-                  type="default"
-                  icon={<SettingOutlined />}
-                  onClick={() => navigate('/settings')}
-                  style={{ width: '100%', justifyContent: 'flex-start', borderRadius: 8 }}
-                >
-                  AI配置
-                </Button>
-              </Space>
-            </div>
+      <div style={{ padding: '24px', flex: 1, display: 'flex', flexDirection: 'column' }}>
+        <Space orientation="vertical" size="large" style={{ width: '100%' }}>
+          <div>
+            <Text strong style={{ display: 'block', marginBottom: 12, color: '#333' }}>AI功能</Text>
+            <Space orientation="vertical" size="small" style={{ width: '100%' }}>
+              <Button
+                type="default"
+                icon={<FileTextOutlined />}
+                onClick={() => { setAiMode('generate'); if (isMobile) setDrawerVisible(false); }}
+                style={{ width: '100%', justifyContent: 'flex-start', borderRadius: 8 }}
+              >
+                生成文本
+              </Button>
+              <Button
+                type="default"
+                icon={<MessageOutlined />}
+                onClick={() => { setAiMode('continue'); if (isMobile) setDrawerVisible(false); }}
+                style={{ width: '100%', justifyContent: 'flex-start', borderRadius: 8 }}
+              >
+                续写内容
+              </Button>
+              <Button
+                type="default"
+                icon={<SettingOutlined />}
+                onClick={() => navigate('/settings')}
+                style={{ width: '100%', justifyContent: 'flex-start', borderRadius: 8 }}
+              >
+                AI配置
+              </Button>
+            </Space>
+          </div>
+        </Space>
 
-            <Divider style={{ margin: '24px 0' }} />
-
-            <div style={{ marginTop: 'auto' }}>
-              <Space orientation="horizontal" style={{ width: '100%', justifyContent: 'space-between', alignItems: 'center' }}>
-                <Space orientation="horizontal" style={{ alignItems: 'center' }}>
-                  <Avatar icon={<UserOutlined />} style={{ backgroundColor: '#1890ff' }} />
-                  <div>
-                    <Text strong>{user?.username}</Text>
-                    <Text type="secondary" style={{ display: 'block', fontSize: 12 }}>
-                      {user?.role === 'admin' ? '管理员' : '用户'}
-                    </Text>
-                  </div>
-                </Space>
-                <Button type="text" icon={<LogoutOutlined />} onClick={logout} />
-              </Space>
-            </div>
+        <div style={{ marginTop: 'auto' }}>
+          <Divider style={{ margin: '24px 0' }} />
+          <Space orientation="horizontal" style={{ width: '100%', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Space orientation="horizontal" style={{ alignItems: 'center' }}>
+              <Avatar icon={<UserOutlined />} style={{ backgroundColor: '#1890ff' }} />
+              <div>
+                <Text strong>{user?.username}</Text>
+                <Text type="secondary" style={{ display: 'block', fontSize: 12 }}>
+                  {user?.role === 'admin' ? '管理员' : '用户'}
+                </Text>
+              </div>
+            </Space>
+            <Button type="text" icon={<LogoutOutlined />} onClick={logout} />
           </Space>
         </div>
-      </Sider>
+      </div>
+    </div>
+  );
+
+  return (
+    <Layout style={{ minHeight: '100vh', background: '#f5f5f5' }}>
+      {!isMobile ? (
+        <Sider
+          width={280}
+          style={{
+            background: '#fff',
+            boxShadow: '2px 0 8px rgba(0,0,0,0.08)',
+            borderRadius: '0 24px 24px 0',
+            marginRight: 24,
+            overflow: 'hidden',
+          }}
+        >
+          {siderContent}
+        </Sider>
+      ) : (
+        <Drawer
+          placement="left"
+          closable={false}
+          onClose={() => setDrawerVisible(false)}
+          open={drawerVisible}
+          bodyStyle={{ padding: 0 }}
+          width={280}
+        >
+          {siderContent}
+        </Drawer>
+      )}
 
       <Layout style={{ flex: 1, overflow: 'hidden' }}>
-        <Content style={{ padding: '32px', overflow: 'auto' }}>
-          <Space orientation="vertical" style={{ width: '100%' }} size="large">
+        <Content style={{ padding: isMobile ? '16px' : '32px', overflow: 'auto' }}>
+          <Space orientation="vertical" style={{ width: '100%' }} size={isMobile ? 'middle' : 'large'}>
             <Space orientation="horizontal" style={{ width: '100%', justifyContent: 'space-between', alignItems: 'center' }}>
               <Space orientation="horizontal" style={{ alignItems: 'center' }}>
+                  {isMobile && (
+                    <Button
+                      type="text"
+                      icon={<MenuOutlined />}
+                      onClick={() => setDrawerVisible(true)}
+                      style={{ marginRight: 8 }}
+                    />
+                  )}
                   <Button
                     type="text"
                     icon={<ArrowLeftOutlined />}
                     onClick={() => navigate('/')}
                   >
-                    返回
+                    {!isMobile && "返回"}
                   </Button>
-                  <Text strong style={{ fontSize: 16 }}>{document?.title || '新文档'}</Text>
+                  <Text strong style={{ fontSize: isMobile ? 14 : 16, maxWidth: isMobile ? 120 : 'auto' }} ellipsis>
+                    {document?.title || '新文档'}
+                  </Text>
                 </Space>
               <Button
                 type="primary"
@@ -197,24 +231,25 @@ const DocumentEditPage: React.FC = () => {
                 borderRadius: 16,
                 boxShadow: '0 4px 16px rgba(0,0,0,0.08)',
                 border: 'none',
-                marginBottom: 24,
+                marginBottom: isMobile ? 16 : 24,
               }}
+              bodyStyle={{ padding: isMobile ? '16px' : '24px' }}
             >
-              <Space orientation="vertical" style={{ width: '100%' }} size="large">
+              <Space orientation="vertical" style={{ width: '100%' }} size={isMobile ? 'middle' : 'large'}>
                 <Input
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="请输入文档标题"
                   size="large"
-                  style={{ fontSize: 20, fontWeight: 'bold', borderRadius: 8 }}
+                  style={{ fontSize: isMobile ? 18 : 20, fontWeight: 'bold', borderRadius: 8 }}
                 />
 
                 <TextArea
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                   placeholder="请输入文档内容，或使用AI辅助生成..."
-                  style={{ minHeight: 400, borderRadius: 8, fontSize: 14, lineHeight: 1.6 }}
-                  autoSize={{ minRows: 15, maxRows: 50 }}
+                  style={{ minHeight: isMobile ? 300 : 400, borderRadius: 8, fontSize: 14, lineHeight: 1.6 }}
+                  autoSize={{ minRows: isMobile ? 10 : 15, maxRows: 50 }}
                 />
               </Space>
             </Card>
@@ -226,6 +261,7 @@ const DocumentEditPage: React.FC = () => {
                 boxShadow: '0 4px 16px rgba(0,0,0,0.08)',
                 border: 'none',
               }}
+              bodyStyle={{ padding: isMobile ? '16px' : '24px' }}
             >
               <Space orientation="vertical" style={{ width: '100%' }} size="large">
                 <div>
@@ -265,7 +301,7 @@ const DocumentEditPage: React.FC = () => {
                   AI生成
                 </Button>
 
-                <Divider />
+                <Divider style={{ margin: '16px 0' }} />
 
                 <div>
                   <Text strong style={{ display: 'block', marginBottom: 12, color: '#333' }}>使用说明</Text>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1200px" height="1540px" viewBox="0 0 1200 1540" style="background:#ffffff;">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,3.5 L0,7 Z" fill="#000000"/>
+    </marker>
+    <style><![CDATA[
+      text { font-family: Helvetica, Arial, sans-serif; fill: #000000; font-size: 14px; }
+      .shape { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+      .line { fill: none; stroke: #000000; stroke-width: 1.5; marker-end: url(#arrow); }
+      .lbl { font-size: 13px; }
+    ]]></style>
+  </defs>
+  <rect x="0" y="0" width="1200" height="1540" fill="#ffffff"/>
+  <ellipse class="shape" cx="600" cy="65" rx="80" ry="25"/>
+  <text x="600" y="70" text-anchor="middle">开始</text>
+  <rect class="shape" x="500" y="130" width="200" height="60"/>
+  <text x="600" y="165" text-anchor="middle">打开创建书籍页</text>
+  <polygon class="shape" points="520,230 710,230 690,290 500,290"/>
+  <text x="605" y="265" text-anchor="middle">输入书名（可选描述）</text>
+  <polygon class="shape" points="600,315 710,370 600,425 490,370"/>
+  <text x="600" y="375" text-anchor="middle">书名为空？</text>
+  <rect class="shape" x="820" y="340" width="240" height="60"/>
+  <text x="940" y="375" text-anchor="middle">提示：请输入书名</text>
+  <rect class="shape" x="500" y="460" width="200" height="60"/>
+  <text x="600" y="495" text-anchor="middle">调用创建书籍接口</text>
+  <polygon class="shape" points="600,545 710,600 600,655 490,600"/>
+  <text x="600" y="605" text-anchor="middle">创建成功？</text>
+  <ellipse class="shape" cx="950" cy="600" rx="110" ry="25"/>
+  <text x="950" y="605" text-anchor="middle">结束</text>
+  <rect class="shape" x="500" y="680" width="200" height="60"/>
+  <text x="600" y="715" text-anchor="middle">进入书籍详情页</text>
+  <rect class="shape" x="470" y="770" width="260" height="60"/>
+  <text x="600" y="805" text-anchor="middle">新建章节或选择已有章节</text>
+  <polygon class="shape" points="520,860 710,860 690,920 500,920"/>
+  <text x="605" y="895" text-anchor="middle">输入章节标题（新建）</text>
+  <polygon class="shape" points="600,945 710,1000 600,1055 490,1000"/>
+  <text x="600" y="1005" text-anchor="middle">章节标题为空？</text>
+  <rect class="shape" x="820" y="970" width="240" height="60"/>
+  <text x="940" y="1005" text-anchor="middle">提示：请输入章节标题</text>
+  <rect class="shape" x="470" y="1080" width="260" height="60"/>
+  <text x="600" y="1115" text-anchor="middle">进入章节编辑页</text>
+  <polygon class="shape" points="520,1170 710,1170 690,1230 500,1230"/>
+  <text x="605" y="1205" text-anchor="middle">编辑章节内容</text>
+  <rect class="shape" x="500" y="1260" width="200" height="60"/>
+  <text x="600" y="1295" text-anchor="middle">保存章节</text>
+  <polygon class="shape" points="600,1345 710,1400 600,1455 490,1400"/>
+  <text x="600" y="1405" text-anchor="middle">保存成功？</text>
+  <rect class="shape" x="820" y="1370" width="240" height="60"/>
+  <text x="940" y="1405" text-anchor="middle">提示：保存失败，继续编辑</text>
+  <ellipse class="shape" cx="600" cy="1510" rx="110" ry="25"/>
+  <text x="600" y="1515" text-anchor="middle">结束</text>
+  <path class="line" d="M600,90 L600,130"/>
+  <path class="line" d="M600,190 L600,230"/>
+  <path class="line" d="M600,290 L600,315"/>
+  <path class="line" d="M710,370 L820,370"/>
+  <text class="lbl" x="760" y="360" text-anchor="middle">是</text>
+  <path class="line" d="M940,340 L940,260 L710,260"/>
+  <path class="line" d="M600,425 L600,460"/>
+  <text class="lbl" x="620" y="445">否</text>
+  <path class="line" d="M600,520 L600,545"/>
+  <path class="line" d="M710,600 L840,600"/>
+  <text class="lbl" x="775" y="590" text-anchor="middle">否</text>
+  <path class="line" d="M600,655 L600,680"/>
+  <text class="lbl" x="620" y="670">是</text>
+  <path class="line" d="M600,740 L600,770"/>
+  <path class="line" d="M600,830 L600,860"/>
+  <path class="line" d="M600,920 L600,945"/>
+  <path class="line" d="M710,1000 L820,1000"/>
+  <text class="lbl" x="760" y="990" text-anchor="middle">是</text>
+  <path class="line" d="M940,970 L940,890 L710,890"/>
+  <path class="line" d="M600,1055 L600,1080"/>
+  <text class="lbl" x="620" y="1070">否</text>
+  <path class="line" d="M600,1140 L600,1170"/>
+  <path class="line" d="M600,1230 L600,1260"/>
+  <path class="line" d="M600,1320 L600,1345"/>
+  <path class="line" d="M710,1400 L820,1400"/>
+  <text class="lbl" x="760" y="1390" text-anchor="middle">否</text>
+  <path class="line" d="M940,1370 L940,1200 L710,1200"/>
+  <path class="line" d="M600,1455 L600,1485"/>
+  <text class="lbl" x="620" y="1475">是</text>
+</svg>

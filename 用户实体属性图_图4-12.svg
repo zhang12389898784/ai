@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1400" viewBox="0 0 2000 1400">
+  <defs>
+    <style><![CDATA[
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; fill: #111; }
+      .entity { fill: #ffffff; stroke: #000000; stroke-width: 2.4; }
+      .attr { fill: #ffffff; stroke: #000000; stroke-width: 2.2; }
+      .line { stroke: #000000; stroke-width: 2.1; fill: none; }
+      .entityText { font-size: 36px; font-weight: 700; }
+      .attrText { font-size: 30px; }
+      .caption { font-size: 32px; }
+    ]]></style>
+  </defs>
+  <text class="caption" x="1000" y="80" text-anchor="middle">图4-12 用户实体属性图</text>
+  <line class="line" x1="1000.0" y1="255.0" x2="1000.0" y2="615.0"/>
+  <line class="line" x1="1353.4" y1="496.0" x2="852.8" y2="615.0"/>
+  <line class="line" x1="1361.7" y1="868.6" x2="1180.0" y2="783.9"/>
+  <line class="line" x1="961.2" y1="1143.1" x2="992.6" y2="785.0"/>
+  <line class="line" x1="635.5" y1="797.7" x2="820.0" y2="651.8"/>
+  <line class="line" x1="659.5" y1="461.6" x2="1121.4" y2="615.0"/>
+  <rect class="entity" x="820.0" y="615.0" width="360" height="170" rx="12" ry="12"/>
+  <text class="entityText" x="1000" y="714" text-anchor="middle">用户</text>
+  <ellipse class="attr" cx="1000.0" cy="200.0" rx="145.0" ry="55.0"/>
+  <text class="attrText" x="1000.0" y="212.0" text-anchor="middle">用户ID(主键)</text>
+  <ellipse class="attr" cx="1433.0" cy="450.0" rx="145.0" ry="55.0"/>
+  <text class="attrText" x="1433.0" y="462.0" text-anchor="middle">用户名</text>
+  <ellipse class="attr" cx="1453.2" cy="911.3" rx="145.0" ry="55.0"/>
+  <text class="attrText" x="1453.2" y="923.3" text-anchor="middle">密码</text>
+  <ellipse class="attr" cx="956.4" cy="1198.1" rx="145.0" ry="55.0"/>
+  <text class="attrText" x="956.4" y="1210.1" text-anchor="middle">头像</text>
+  <ellipse class="attr" cx="517.0" cy="829.4" rx="145.0" ry="55.0"/>
+  <text class="attrText" x="517.0" y="841.4" text-anchor="middle">创建时间</text>
+  <ellipse class="attr" cx="590.4" cy="413.2" rx="145.0" ry="55.0"/>
+  <text class="attrText" x="590.4" y="425.2" text-anchor="middle">状态</text>
+</svg>

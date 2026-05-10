@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="2000px" height="2200px" viewBox="0 0 2000 2200" style="background:#ffffff;">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,4 L0,8 Z" fill="#000000"/>
+    </marker>
+    <style><![CDATA[
+      text { font-family: Helvetica, Arial, sans-serif; fill: #000000; font-size: 26px; }
+      .shape { fill: #ffffff; stroke: #000000; stroke-width: 1.8; }
+      .line { fill: none; stroke: #000000; stroke-width: 1.8; marker-end: url(#arrow); }
+      .lbl { font-size: 22px; }
+    ]]></style>
+  </defs>
+  <rect x="0" y="0" width="2000" height="2200" fill="#ffffff"/>
+
+  <ellipse class="shape" cx="980" cy="90" rx="95" ry="30"/>
+  <text x="980" y="98" text-anchor="middle">开始</text>
+
+  <rect class="shape" x="760" y="170" width="440" height="90"/>
+  <text x="980" y="225" text-anchor="middle">完成创作并进入分享功能</text>
+
+  <polygon class="shape" points="710,320 1240,320 1190,420 660,420"/>
+  <text x="950" y="380" text-anchor="middle">输入分享描述并选择作品内容</text>
+
+  <polygon class="shape" points="980,480 1210,595 980,710 750,595"/>
+  <text x="980" y="605" text-anchor="middle">前端校验通过？</text>
+
+  <rect class="shape" x="650" y="770" width="660" height="90"/>
+  <text x="980" y="825" text-anchor="middle">提交分享请求并验证用户与作品信息</text>
+
+  <polygon class="shape" points="980,920 1210,1035 980,1150 750,1035"/>
+  <text x="980" y="1045" text-anchor="middle">后端验证通过？</text>
+
+  <rect class="shape" x="760" y="1210" width="440" height="90"/>
+  <text x="980" y="1265" text-anchor="middle">创建分享记录并发布成功</text>
+
+  <rect class="shape" x="740" y="1360" width="480" height="90"/>
+  <text x="980" y="1415" text-anchor="middle">其他用户浏览并点击点赞</text>
+
+  <polygon class="shape" points="980,1510 1210,1625 980,1740 750,1625"/>
+  <text x="980" y="1635" text-anchor="middle">已登录且未点赞？</text>
+
+  <rect class="shape" x="700" y="1800" width="560" height="90"/>
+  <text x="980" y="1855" text-anchor="middle">更新点赞记录与数量并返回结果</text>
+
+  <ellipse class="shape" cx="980" cy="1980" rx="95" ry="30"/>
+  <text x="980" y="1988" text-anchor="middle">结束</text>
+
+  <path class="line" d="M980,120 L980,170"/>
+  <path class="line" d="M980,260 L980,320"/>
+  <path class="line" d="M980,420 L980,480"/>
+
+  <path class="line" d="M750,595 L500,595 L500,380 L660,380"/>
+  <text class="lbl" x="625" y="573" text-anchor="middle">否</text>
+  <path class="line" d="M980,710 L980,770"/>
+  <text class="lbl" x="1010" y="740">是</text>
+
+  <path class="line" d="M980,860 L980,920"/>
+  <path class="line" d="M750,1035 L470,1035 L470,380 L660,380"/>
+  <text class="lbl" x="610" y="1013" text-anchor="middle">否</text>
+  <path class="line" d="M980,1150 L980,1210"/>
+  <text class="lbl" x="1010" y="1180">是</text>
+
+  <path class="line" d="M980,1300 L980,1360"/>
+  <path class="line" d="M980,1450 L980,1510"/>
+
+  <path class="line" d="M750,1625 L430,1625 L430,1415 L740,1415"/>
+  <text class="lbl" x="590" y="1603" text-anchor="middle">否</text>
+  <path class="line" d="M980,1740 L980,1800"/>
+  <text class="lbl" x="1010" y="1770">是</text>
+
+  <path class="line" d="M980,1890 L980,1950"/>
+
+</svg>

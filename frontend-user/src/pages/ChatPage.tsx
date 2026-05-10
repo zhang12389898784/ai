@@ -5,6 +5,7 @@ import {
   EditOutlined,
   FileTextOutlined,
   BulbOutlined,
+  MenuOutlined,
 } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { useChat } from '../hooks/useChat';
@@ -30,6 +31,7 @@ const ChatPage: React.FC = () => {
   const navigate = useNavigate();
   const [currentConversationId, setCurrentConversationId] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [drawerVisible, setDrawerVisible] = useState(false);
   
   // 检测屏幕尺寸
   useEffect(() => {
@@ -167,6 +169,9 @@ const ChatPage: React.FC = () => {
         onNotificationRead={markAsRead}
         onMarkAllRead={markAllAsRead}
         onTitleChange={setEditingTitle}
+        isMobile={isMobile}
+        drawerVisible={drawerVisible}
+        onCloseDrawer={() => setDrawerVisible(false)}
       />
 
       <Layout style={{ marginLeft: isMobile ? 0 : 260, flex: 1, overflow: 'hidden' }}>
@@ -191,13 +196,22 @@ const ChatPage: React.FC = () => {
               }}
             >
               <Space size={12} align="start" style={{ width: '100%', justifyContent: 'space-between' }}>
-                <div>
-                  <Text
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 6,
-                      color: 'var(--primary-color)',
+                <Space align="center">
+                  {isMobile && (
+                    <Button
+                      type="text"
+                      icon={<MenuOutlined />}
+                      onClick={() => setDrawerVisible(true)}
+                      style={{ fontSize: '18px', marginRight: 4 }}
+                    />
+                  )}
+                  <div>
+                    <Text
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        color: 'var(--primary-color)',
                       fontWeight: 600,
                       marginBottom: 10,
                     }}
@@ -225,6 +239,7 @@ const ChatPage: React.FC = () => {
                       : '先选择一个写作模式，或直接输入需求。建议先给出主题、目标读者和文风，得到的初稿会更贴近你的预期。'}
                   </Text>
                 </div>
+                </Space>
                 {!isMobile && (
                   <Space wrap size={[8, 8]} style={{ justifyContent: 'flex-end' }}>
                     <div className="user-stat-pill">

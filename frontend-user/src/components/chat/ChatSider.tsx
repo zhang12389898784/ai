@@ -13,6 +13,8 @@ import {
   Empty,
   Tag,
   Dropdown,
+  Drawer,
+  Grid,
 } from 'antd';
 import {
   MessageOutlined,
@@ -26,6 +28,7 @@ import {
   MoreOutlined,
   LogoutOutlined,
   SettingOutlined,
+  MenuOutlined,
 } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
@@ -34,6 +37,7 @@ import type { Notification } from '../../services/notification';
 
 const { Sider } = Layout;
 const { Title, Text } = Typography;
+const { useBreakpoint } = Grid;
 
 interface ChatSiderProps {
   conversations: Conversation[];
@@ -52,6 +56,9 @@ interface ChatSiderProps {
   onNotificationRead: (id: string) => void;
   onMarkAllRead: () => void;
   onTitleChange: (title: string) => void;
+  isMobile?: boolean;
+  drawerVisible?: boolean;
+  onCloseDrawer?: () => void;
 }
 
 export const ChatSider: React.FC<ChatSiderProps> = ({
@@ -71,6 +78,9 @@ export const ChatSider: React.FC<ChatSiderProps> = ({
   onNotificationRead,
   onMarkAllRead,
   onTitleChange,
+  isMobile,
+  drawerVisible,
+  onCloseDrawer,
 }) => {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
@@ -139,22 +149,8 @@ export const ChatSider: React.FC<ChatSiderProps> = ({
 
   const [notificationPopoverVisible, setNotificationPopoverVisible] = React.useState(false);
 
-  return (
-    <Sider
-      width={260}
-      style={{
-        background:
-          'linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.88) 100%)',
-        boxShadow: '8px 0 32px rgba(15, 23, 42, 0.08)',
-        position: 'fixed',
-        left: 0,
-        top: 0,
-        bottom: 0,
-        zIndex: 10,
-        display: 'flex',
-        flexDirection: 'column',
-      }}
-    >
+  const siderContent = (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       <div
         style={{
           padding: '20px 16px 18px',
@@ -218,8 +214,8 @@ export const ChatSider: React.FC<ChatSiderProps> = ({
           padding: '16px',
           display: 'flex',
           flexDirection: 'column',
-          height: 'calc(100vh - 73px)',
           flex: 1,
+          overflow: 'hidden',
         }}
       >
         <div
@@ -250,7 +246,7 @@ export const ChatSider: React.FC<ChatSiderProps> = ({
           <Button
             type="primary"
             icon={<PlusCircleOutlined />}
-            onClick={onCreateConversation}
+            onClick={() => { onCreateConversation(); if (isMobile && onCloseDrawer) onCloseDrawer(); }}
             style={{
               width: '100%',
               justifyContent: 'flex-start',
@@ -268,7 +264,7 @@ export const ChatSider: React.FC<ChatSiderProps> = ({
           <Button
             type="text"
             icon={<BookOutlined />}
-            onClick={() => navigate('/writing')}
+            onClick={() => { navigate('/writing'); if (isMobile && onCloseDrawer) onCloseDrawer(); }}
             style={{
               width: '100%',
               justifyContent: 'flex-start',
@@ -287,7 +283,7 @@ export const ChatSider: React.FC<ChatSiderProps> = ({
           <Button
             type="text"
             icon={<CompassOutlined />}
-            onClick={() => navigate('/shares')}
+            onClick={() => { navigate('/shares'); if (isMobile && onCloseDrawer) onCloseDrawer(); }}
             style={{
               width: '100%',
               justifyContent: 'flex-start',
@@ -514,6 +510,41 @@ export const ChatSider: React.FC<ChatSiderProps> = ({
           </Space>
         </div>
       </div>
+    </div>
+  );
+
+  if (isMobile) {
+    return (
+      <Drawer
+        placement="left"
+        closable={false}
+        onClose={onCloseDrawer}
+        open={drawerVisible}
+        bodyStyle={{ padding: 0 }}
+        width={280}
+      >
+        {siderContent}
+      </Drawer>
+    );
+  }
+
+  return (
+    <Sider
+      width={260}
+      style={{
+        background:
+          'linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.88) 100%)',
+        boxShadow: '8px 0 32px rgba(15, 23, 42, 0.08)',
+        position: 'fixed',
+        left: 0,
+        top: 0,
+        bottom: 0,
+        zIndex: 10,
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
+      {siderContent}
     </Sider>
   );
 };

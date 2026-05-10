@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1600px" height="1700px" viewBox="0 0 1600 1700" style="background:#ffffff;">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,4 L0,8 Z" fill="#000000"/>
+    </marker>
+    <style><![CDATA[
+      text { font-family: Helvetica, Arial, sans-serif; fill: #000000; font-size: 26px; }
+      .shape { fill: #ffffff; stroke: #000000; stroke-width: 1.8; }
+      .line { fill: none; stroke: #000000; stroke-width: 1.8; marker-end: url(#arrow); }
+      .lbl { font-size: 22px; }
+      .title { font-size: 34px; font-weight: bold; }
+    ]]></style>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1700" fill="#ffffff"/>
+  <text class="title" x="800" y="50" text-anchor="middle">图4-2 用户注册与登录流程图</text>
+
+  <ellipse class="shape" cx="800" cy="100" rx="90" ry="30"/>
+  <text x="800" y="106" text-anchor="middle">开始</text>
+
+  <rect class="shape" x="680" y="160" width="240" height="70"/>
+  <text x="800" y="203" text-anchor="middle">进入登录界面</text>
+
+  <polygon class="shape" points="800,260 950,335 800,410 650,335"/>
+  <text x="800" y="341" text-anchor="middle">首次使用系统？</text>
+
+  <rect class="shape" x="1080" y="300" width="260" height="70"/>
+  <text x="1210" y="343" text-anchor="middle">进入注册页面</text>
+
+  <polygon class="shape" points="1050,420 1380,420 1340,500 1010,500"/>
+  <text x="1195" y="468" text-anchor="middle">输入用户名、邮箱、密码</text>
+
+  <rect class="shape" x="1070" y="540" width="280" height="70"/>
+  <text x="1210" y="583" text-anchor="middle">前端格式校验</text>
+
+  <polygon class="shape" points="1210,640 1360,715 1210,790 1060,715"/>
+  <text x="1210" y="721" text-anchor="middle">格式是否通过？</text>
+
+  <rect class="shape" x="1030" y="830" width="360" height="70"/>
+  <text x="1210" y="873" text-anchor="middle">提交后端并判断用户名/邮箱是否已存在</text>
+
+  <polygon class="shape" points="1210,930 1360,1005 1210,1080 1060,1005"/>
+  <text x="1210" y="1011" text-anchor="middle">是否已存在？</text>
+
+  <rect class="shape" x="1080" y="1120" width="260" height="70"/>
+  <text x="1210" y="1163" text-anchor="middle">注册成功，返回登录</text>
+
+  <polygon class="shape" points="630,480 960,480 920,560 590,560"/>
+  <text x="775" y="528" text-anchor="middle">输入账号与密码</text>
+
+  <rect class="shape" x="650" y="600" width="250" height="70"/>
+  <text x="775" y="643" text-anchor="middle">提交登录信息</text>
+
+  <rect class="shape" x="620" y="710" width="310" height="70"/>
+  <text x="775" y="753" text-anchor="middle">后端校验账号是否存在及密码</text>
+
+  <polygon class="shape" points="775,810 925,885 775,960 625,885"/>
+  <text x="775" y="891" text-anchor="middle">验证成功？</text>
+
+  <rect class="shape" x="320" y="850" width="250" height="70"/>
+  <text x="445" y="893" text-anchor="middle">提示账号或密码错误</text>
+
+  <rect class="shape" x="650" y="1000" width="250" height="70"/>
+  <text x="775" y="1043" text-anchor="middle">生成Token并返回信息</text>
+
+  <rect class="shape" x="650" y="1110" width="250" height="70"/>
+  <text x="775" y="1153" text-anchor="middle">前端完成本地存储</text>
+
+  <rect class="shape" x="650" y="1220" width="250" height="70"/>
+  <text x="775" y="1263" text-anchor="middle">跳转系统首页</text>
+
+  <ellipse class="shape" cx="775" cy="1360" rx="90" ry="30"/>
+  <text x="775" y="1366" text-anchor="middle">结束</text>
+
+  <path class="line" d="M800,130 L800,160"/>
+  <path class="line" d="M800,230 L800,260"/>
+
+  <path class="line" d="M950,335 L1080,335"/>
+  <text class="lbl" x="1015" y="322" text-anchor="middle">是</text>
+  <path class="line" d="M1210,370 L1210,420"/>
+  <path class="line" d="M1210,500 L1210,540"/>
+  <path class="line" d="M1210,610 L1210,640"/>
+
+  <path class="line" d="M1060,715 L930,715 L930,528 L920,528"/>
+  <text class="lbl" x="1000" y="702" text-anchor="middle">否</text>
+
+  <path class="line" d="M1210,790 L1210,830"/>
+  <text class="lbl" x="1232" y="812">是</text>
+  <path class="line" d="M1210,900 L1210,930"/>
+
+  <path class="line" d="M1360,1005 L1460,1005 L1460,460 L1380,460"/>
+  <text class="lbl" x="1410" y="990" text-anchor="middle">是</text>
+
+  <path class="line" d="M1210,1080 L1210,1120"/>
+  <text class="lbl" x="1232" y="1102">否</text>
+  <path class="line" d="M1080,1155 L960,1155 L960,528 L920,528"/>
+
+  <path class="line" d="M650,335 L540,335 L540,528 L590,528"/>
+  <text class="lbl" x="590" y="322" text-anchor="middle">否</text>
+
+  <path class="line" d="M775,560 L775,600"/>
+  <path class="line" d="M775,670 L775,710"/>
+  <path class="line" d="M775,780 L775,810"/>
+
+  <path class="line" d="M625,885 L570,885"/>
+  <text class="lbl" x="598" y="872" text-anchor="middle">否</text>
+  <path class="line" d="M445,850 L445,730 L590,730"/>
+
+  <path class="line" d="M775,960 L775,1000"/>
+  <text class="lbl" x="797" y="982">是</text>
+  <path class="line" d="M775,1070 L775,1110"/>
+  <path class="line" d="M775,1180 L775,1220"/>
+  <path class="line" d="M775,1290 L775,1330"/>
+
+</svg>

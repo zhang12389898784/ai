@@ -44,41 +44,8 @@ function isLikelyLocalHost(host: string): boolean {
 }
 
 function resolveBaseURL(): string {
-  // 优先允许通过环境变量覆盖，便于部署/联调
-  const envBaseURL = process.env.EXPO_PUBLIC_API_BASE_URL?.trim();
-  if (envBaseURL) {
-    return envBaseURL.replace(/\/$/, '');
-  }
-
-  let host = 'localhost';
-
-  if (Platform.OS === 'web' && typeof window !== 'undefined' && window.location?.hostname) {
-    host = window.location.hostname;
-  } else {
-    const expoHost = getHostFromExpoConstants();
-    const bundleHost = getHostFromBundleURL();
-    host = expoHost || bundleHost || host;
-  }
-
-  // Android 模拟器访问宿主机 localhost 需走 10.0.2.2
-  if ((host === 'localhost' || host === '127.0.0.1') && Platform.OS === 'android') {
-    host = '10.0.2.2';
-  }
-
-  // 在 tunnel 模式下可能拿到外网域名，后端通常并不在该域名上，回退到 localhost 交给 env 覆盖
-  if (!isLikelyLocalHost(host) && Platform.OS !== 'web') {
-    host = 'localhost';
-    if (Platform.OS === 'android') host = '10.0.2.2';
-  }
-
-  const baseURL = `http://${host}:${API_PORT}${API_PREFIX}`;
-
-  if (__DEV__) {
-    // 方便直接定位 Network Error 的地址问题
-    console.log('[API] BASE_URL =', baseURL);
-  }
-
-  return baseURL;
+  // 直接返回配置好的线上后端接口
+  return 'https://zcx.chenyi.qzz.io/api';
 }
 
 export const BASE_URL = resolveBaseURL();
